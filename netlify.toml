@@ -1,6 +1,9 @@
 [build]
   publish = "."
   command = "node scripts/build-carnet.js"
+  # Pas de redéploiement (donc aucun crédit Netlify) quand seul le contenu du carnet change :
+  # posts, lettres, photos de l'admin. Ce contenu est lu directement sur GitHub par le site.
+  ignore = "[ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ] && exit 1; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)content' ':(exclude)carnet-data.json' ':(exclude)img/carnet' ':(exclude)README.md' ':(exclude).github'"
 
 [[headers]]
   for = "/carnet-data.json"

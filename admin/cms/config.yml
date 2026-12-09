@@ -23,7 +23,7 @@ collections:
   - name: posts
     label: "Posts du carnet"
     label_singular: "post"
-    description: "Les nouvelles du bord. Pendant les courses : un post par jour ou à chaque temps fort. Le site se met à jour environ 1 minute après « Publier »."
+    description: "Les nouvelles du bord. Pendant les courses : un post par jour ou à chaque temps fort. Le site se met à jour 2 à 5 minutes après « Publier »."
     folder: content/posts
     create: true
     extension: json

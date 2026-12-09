@@ -135,7 +135,7 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
       </div>
     </section>
   </div>
-  <footer><div class="wrap">Besoin d'aide ? Tout est expliqué dans chaque champ de l'éditeur. Le site se met à jour environ 1 minute après « Publier ».</div></footer>
+  <footer><div class="wrap">Besoin d'aide ? Tout est expliqué dans chaque champ de l'éditeur. Le site se met à jour 2 à 5 minutes après « Publier ».</div></footer>
 </main>
 
 <script>
@@ -169,10 +169,10 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
   // État du site
   function loadStatus() {
     var st = document.getElementById("status");
-    fetch("/carnet-data.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch("https://raw.githubusercontent.com/tgoronsailing/site-tom-goron/main/carnet-data.json?v=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
       var c = d.course || {}, parts = [];
       var g = d.genere ? new Date(d.genere) : null;
-      if (g) parts.push("Site mis à jour le <b>" + g.toLocaleDateString("fr-FR") + " à " + g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "</b>");
+      if (g) parts.push("Carnet mis à jour le <b>" + g.toLocaleDateString("fr-FR") + " à " + g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "</b>");
       parts.push("<b>" + (d.posts || []).length + "</b> posts · <b>" + (d.lettres || []).length + "</b> lettres");
       if (c.en_course && c.nom) parts.push('<span class="live">● En direct : ' + esc(c.nom) + "</span>");
       else if (c.nom) parts.push("Prochaine course : <b>" + esc(c.nom) + "</b>");

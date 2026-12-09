@@ -2,6 +2,7 @@
    Lit carnet-data.json, généré automatiquement par Netlify à partir de ce que
    Tom publie dans l'admin (tomgoron.com/admin). Rien à modifier ici pour publier. */
 (function () {
+  var RAW_IMG = "https://raw.githubusercontent.com/tgoronsailing/site-tom-goron/main/";
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
@@ -70,6 +71,7 @@
 
   function imgUrl(u) {
     u = String(u || "").trim();
+    if (/^\/?img\/carnet\//.test(u)) return RAW_IMG + u.replace(/^\//, ""); // photos envoyées depuis l'admin
     if (/^https?:\/\//.test(u) || /^\/[^/]/.test(u)) return u;
     if (/^img\//.test(u)) return "/" + u;
     return "";
@@ -111,12 +113,16 @@
     return { posts: posts, lettres: lettres, course: course };
   }
 
+  // Le contenu est lu directement sur GitHub : publier un post ne redéploie pas le site
+  // (aucun crédit Netlify consommé). Repli sur la copie du site si GitHub ne répond pas.
+  var RAW = "https://raw.githubusercontent.com/tgoronsailing/site-tom-goron/main/";
+  function getJSON(u) {
+    return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
   function load() {
     if (window.CARNET_MOCK) return Promise.resolve(shape(window.CARNET_MOCK));
-    return fetch("/carnet-data.json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error("carnet indisponible");
-      return r.json();
-    }).then(shape);
+    var v = Math.floor(Date.now() / 60000);
+    return getJSON(RAW + "carnet-data.json?v=" + v).catch(function () { return getJSON("/carnet-data.json"); }).then(shape);
   }
 
   function withCache(render, onError) {

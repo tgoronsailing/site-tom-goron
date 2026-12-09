@@ -1,0 +1,22 @@
+name: Carnet de bord
+# Après chaque publication depuis tomgoron.com/admin, regroupe le contenu dans carnet-data.json
+on:
+  push:
+    branches: [main]
+    paths: ["content/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: carnet
+jobs:
+  carnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/build-carnet.js
+      - name: Enregistrer carnet-data.json
+        run: |
+          git config user.name "carnet-bot"
+          git config user.email "carnet-bot@users.noreply.github.com"
+          git add carnet-data.json
+          git diff --cached --quiet || (git commit -m "Carnet : mise à jour automatique" && git pull --rebase && git push)

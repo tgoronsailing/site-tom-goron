@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="CEB02hJmksHBa9L7B1aBCBrLNvy1fbL-47gb7SKhDW8" />
+<title>Tom Goron – Skipper de course au large</title>
+<meta name="description" content="Tom Goron, 20 ans, skipper de course au large en Figaro. Cap sur la Solitaire du Figaro 2027, puis le Vendée Globe 2032.">
+<meta property="og:title" content="Tom Goron – Skipper">
+<meta property="og:description" content="20 ans, skipper en Figaro. Cap sur le Vendée Globe 2032.">
+<meta property="og:image" content="https://tomgoron.com/img/hero-orage.jpg">
+<meta property="og:url" content="https://tomgoron.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://tomgoron.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Tom Goron","alternateName":"Tom Goron – Skipper","url":"https://tomgoron.com/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Tom Goron","jobTitle":"Skipper de course au large","url":"https://tomgoron.com/","image":"https://tomgoron.com/img/portrait.jpg","workLocation":{"@type":"Place","name":"Port-la-Forêt"},"sameAs":["https://www.instagram.com/tomgoron/","https://www.linkedin.com/in/tom-goron-999599255"],"knowsAbout":["Course au large","Figaro Beneteau 3","Solitaire du Figaro"]}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout : un film en chapitres. Photos plein cadre, très grands titres, alternance nuit (bleu marine) et jour (blanc écume), comme le dossier partenaires. */
+  --navy: #0E2442;
+  --night: #0A1624;
+  --foam: #F2F4F3;
+  --mist: #E3EAE8;
+  --sea: #4FB7A1;
+  --blue: #1F4E9C;
+  --slate: #3E4A56;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--foam); font-family: var(--body); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; }
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--sea); margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(44px, 7vw, 104px); letter-spacing: -.02em; }
+p { margin: 0; }
+
+/* Barre de navigation */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .3s; }
+.nav.solid { background: rgba(10,22,36,.86); backdrop-filter: blur(10px); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+.brand { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.nav ul a:hover { opacity: 1; color: var(--sea); }
+.nav .cta { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 18px; border: 1px solid var(--foam); border-radius: 999px; }
+.nav .cta:hover { background: var(--foam); color: var(--navy); }
+@media (max-width: 1100px) { .nav ul { display: none; } }
+
+/* Hero plein cadre */
+.hero { position: relative; min-height: 92svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--navy); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,36,.95) 0%, rgba(10,22,36,.45) 40%, rgba(10,22,36,.1) 75%); }
+.hero .wrap { position: relative; z-index: 2; padding-block: 140px 64px; display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(76px, 15vw, 230px); font-weight: 600; letter-spacing: -.035em; line-height: .88; }
+.hero h1 em { font-style: italic; font-weight: 300; color: var(--sea); }
+.hero .lead { font-size: clamp(20px, 2.4vw, 30px); max-width: 30ch; line-height: 1.3; color: var(--mist); }
+.hero .bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 12px; }
+.scroll { font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+.scroll span { display: block; width: 1px; height: 44px; background: var(--foam); transform-origin: top; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero img { animation: drift 22s ease-out both; }
+  @keyframes drift { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .scroll span { animation: line 2.2s ease-in-out infinite; }
+  @keyframes line { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+}
+
+/* Manifeste */
+.manifesto { background: var(--foam); color: var(--navy); padding-block: clamp(90px, 14vw, 180px); }
+.manifesto p.big { font-family: var(--display); font-size: clamp(32px, 4.6vw, 64px); line-height: 1.14; letter-spacing: -.015em; max-width: 25ch; }
+.manifesto p.big .hl { color: var(--blue); font-style: italic; }
+.manifesto .sign { margin-top: 40px; display: flex; gap: 20px; align-items: center; }
+.manifesto .sign b { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 34px; }
+.manifesto .sign span { color: var(--slate); font-size: 15px; }
+
+/* Chapitres */
+.chapter { padding-block: clamp(80px, 11vw, 150px); }
+.chap-head { display: grid; gap: 18px; margin-bottom: clamp(40px, 6vw, 72px); }
+.chap-head .num { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--sea); }
+.light { background: var(--foam); color: var(--navy); }
+.light .kicker, .light .chap-head .num { color: var(--blue); }
+.mist { background: var(--mist); color: var(--navy); }
+.mist .kicker { color: var(--blue); }
+
+/* Parcours */
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.split .photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; }
+.split .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.steps li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid #D3DCDA; }
+.steps li:last-child { border-bottom: 1px solid #D3DCDA; }
+.steps .when { font-family: var(--display); font-size: 30px; color: var(--blue); line-height: 1.1; font-variant-numeric: lining-nums; }
+.steps h3 { font-family: var(--body); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.steps p { color: var(--slate); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } .steps li { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Solitaire : grands chiffres sur photo */
+.cinema { position: relative; overflow: hidden; background: var(--navy); }
+.cinema > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cinema::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,22,36,.94) 0%, rgba(10,22,36,.78) 55%, rgba(10,22,36,.55) 100%); z-index: 1; }
+.cinema .wrap { position: relative; z-index: 2; }
+.ranks { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(242,244,243,.25); }
+.ranks > div { padding: 32px 32px 0 0; display: grid; gap: 12px; align-content: start; }
+.ranks > div + div { padding-left: 32px; border-left: 1px solid rgba(242,244,243,.25); }
+.ranks .yr { font-size: 13px; font-weight: 600; letter-spacing: .24em; color: #9FB3C6; }
+.ranks .pos { font-family: var(--display); font-size: clamp(96px, 13vw, 190px); font-weight: 600; line-height: .9; letter-spacing: -.04em; font-variant-numeric: lining-nums; }
+.ranks .pos sup { font-size: .32em; color: var(--sea); vertical-align: top; position: relative; top: .25em; margin-left: .04em; font-weight: 500; }
+.ranks p { color: #C9D4DE; max-width: 30ch; }
+.credit { position: absolute; right: 16px; bottom: 12px; z-index: 2; font-size: 11px; color: rgba(242,244,243,.6); }
+@media (max-width: 760px) { .ranks { grid-template-columns: 1fr; } .ranks > div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(242,244,243,.25); } .ranks > div { padding-bottom: 28px; } }
+
+/* Saison 2026 */
+.season { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.season .photo { position: sticky; top: 90px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; }
+.season .photo img { width: 100%; height: 100%; object-fit: cover; }
+.wins { font-family: var(--display); font-size: clamp(120px, 16vw, 220px); font-weight: 600; line-height: .85; color: var(--sea); letter-spacing: -.04em; }
+.wins + p { font-family: var(--display); font-size: clamp(26px, 3vw, 40px); margin: 8px 0 40px; }
+.results { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+.results li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(242,244,243,.16); align-items: baseline; }
+.results .p { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1; }
+.results .p.w { color: var(--sea); }
+.results b { font-weight: 600; display: block; font-size: 19px; }
+.results span { color: #9FB3C6; font-size: 15px; }
+@media (max-width: 860px) { .season { grid-template-columns: 1fr; } .season .photo { position: static; } }
+
+/* Le cap 2032 */
+.cap .track { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--sea); }
+.cap .track > div { padding: 28px 28px 0 0; display: grid; gap: 10px; align-content: start; position: relative; }
+.cap .track > div::before { content: ""; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--navy); border: 2px solid var(--sea); }
+.cap .track > div:last-child::before { background: var(--sea); }
+.cap .when { font-family: var(--display); font-size: clamp(36px, 4vw, 56px); color: var(--sea); font-weight: 600; line-height: 1; }
+.cap .track p { color: var(--mist); }
+.cap .note { margin-top: 56px; max-width: 58ch; font-size: 20px; color: #C9D4DE; }
+@media (max-width: 860px) {
+  .cap .track { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--sea); }
+  .cap .track > div { padding: 0 0 36px 32px; }
+  .cap .track > div::before { top: 6px; left: -9px; }
+}
+
+/* Galerie défilante */
+.gallery { background: var(--night); padding-block: 0 clamp(80px, 10vw, 130px); }
+.strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 24px 16px; scrollbar-width: thin; scrollbar-color: var(--sea) transparent; }
+.strip figure { margin: 0; flex: 0 0 auto; height: clamp(320px, 52vw, 560px); scroll-snap-align: center; border-radius: 6px; overflow: hidden; }
+.strip figure img { height: 100%; width: auto; object-fit: cover; }
+.gallery .hint { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #9FB3C6; padding: 0 24px 22px; }
+
+/* Presse */
+.press { background: var(--night); }
+.press .feature { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; padding: 40px 0 44px; border-top: 1px solid rgba(242,244,243,.18); border-bottom: 1px solid rgba(242,244,243,.18); text-decoration: none; }
+.press .feature h3 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.015em; max-width: 24ch; }
+.press .src { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--sea); }
+.press .meta { display: grid; gap: 14px; }
+.press .go { font-weight: 700; font-size: 15px; white-space: nowrap; padding: 14px 22px; border: 1px solid var(--foam); border-radius: 999px; transition: background .2s, color .2s; }
+.press .feature:hover .go { background: var(--foam); color: var(--navy); }
+.press .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+.press .item { display: grid; gap: 12px; align-content: start; padding: 28px 0 32px; border-bottom: 1px solid rgba(242,244,243,.12); text-decoration: none; }
+.press .item h3 { font-size: 23px; line-height: 1.25; }
+.press .item .date { font-size: 14px; color: #9FB3C6; }
+.press .item:hover h3 { color: var(--sea); }
+.press .arch { margin-top: 48px; color: #9FB3C6; font-size: 15px; }
+@media (max-width: 960px) { .press .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .press .grid { grid-template-columns: 1fr; } .press .feature { grid-template-columns: 1fr; } }
+
+/* Équipe */
+.team { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+.team > div { border-top: 1px solid #D3DCDA; padding: 22px 0 32px; }
+.team h3 { font-family: var(--body); font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+.team p { color: var(--slate); }
+.team .you { border-top: 2px solid var(--blue); }
+.team .you h3 { color: var(--blue); }
+.quote { margin-top: 48px; font-family: var(--display); font-style: italic; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.3; max-width: 34ch; }
+.quote cite { display: block; margin-top: 14px; font-family: var(--body); font-style: normal; font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+@media (max-width: 860px) { .team { grid-template-columns: 1fr; } }
+
+/* Partenaires */
+.why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; counter-reset: why; }
+.why > div { border-top: 1px solid #C7D2D0; padding: 26px 0 34px; display: grid; grid-template-columns: 56px 1fr; gap: 16px; }
+.why > div::before { counter-increment: why; content: counter(why); font-family: var(--display); font-size: 40px; font-weight: 600; color: var(--blue); line-height: 1; }
+.why h3 { font-family: var(--body); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.why p { color: var(--slate); }
+@media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
+.tiers { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.tier { background: #FAFBFB; border: 1px solid #D3DCDA; border-radius: 6px; padding: 28px 24px; display: grid; gap: 10px; align-content: start; }
+.tier .kicker { color: var(--blue); }
+.tier.main { background: var(--navy); color: var(--foam); border-color: var(--navy); }
+.tier.main .kicker { color: var(--sea); }
+.tier p { color: var(--slate); font-size: 16px; }
+.tier.main p { color: #C9D4DE; }
+@media (max-width: 960px) { .tiers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .tiers { grid-template-columns: 1fr; } }
+.local { margin-top: 40px; background: var(--navy); color: var(--foam); border-radius: 6px; padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 28px 48px; align-items: center; }
+.local .kicker { color: var(--sea); margin-bottom: 12px; }
+.local h3 { font-size: clamp(28px, 3.2vw, 42px); margin-bottom: 12px; }
+.local p { color: #C9D4DE; }
+.local ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.local li { padding-left: 26px; position: relative; }
+.local li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 2px; background: var(--sea); }
+@media (max-width: 960px) { .local { grid-template-columns: 1fr; } }
+/* Ouverture avec photo */
+.mani { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.kid { margin: 0; border-radius: 6px; overflow: hidden; }
+.kid img { width: 100%; height: auto; }
+@media (max-width: 860px) { .mani { grid-template-columns: 1fr; } }
+/* Mosaïque */
+.gallery { padding-block: clamp(48px, 7vw, 96px); }
+.mosaic { width: min(1240px, 100% - 48px); margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 19vw, 260px); gap: 12px; }
+.mosaic figure { margin: 0; overflow: hidden; border-radius: 6px; position: relative; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.mosaic figure:hover img { transform: scale(1.04); }
+.mosaic figcaption { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: rgba(242,244,243,.8); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.mosaic .w2 { grid-column: span 2; } .mosaic .h2 { grid-row: span 2; }
+@media (max-width: 760px) { .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; } }
+/* Niveaux et entourage */
+.levels { margin-top: 56px; }
+.levels dl { margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.levels dl > div { border-top: 1px solid #C7D2D0; padding: 18px 0 8px; }
+.levels dt { font-family: var(--display); font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+.levels dd { margin: 0; color: var(--slate); font-size: 16px; }
+@media (max-width: 860px) { .levels dl { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .levels dl { grid-template-columns: 1fr; } }
+.crew { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: start; }
+.crew .kicker { margin-bottom: 14px; }
+.crew p { color: var(--slate); }
+.crew b { color: var(--navy); }
+.crew .quote { margin: 0; }
+@media (max-width: 860px) { .crew { grid-template-columns: 1fr; } }
+.pole { margin-top: 28px; display: inline-flex; align-items: center; gap: 20px; text-decoration: none; color: var(--slate); font-size: 15px; line-height: 1.5; }
+.pole img { width: 170px; height: auto; }
+.pole:hover u { color: var(--blue); }
+.pole-f { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.pole-f img { width: 110px; height: auto; filter: brightness(0) invert(1); opacity: .85; }
+.pole-f:hover { color: var(--foam); }
+footer .wrap { align-items: center; }
+/* Pour votre entreprise */
+.pitch-lead { font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; max-width: 40ch; margin: -20px 0 64px; }
+.values .vgrid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+.values .vgrid > div { border-top: 2px solid var(--navy); padding-top: 18px; }
+.values h3 { font-size: 28px; margin-bottom: 10px; }
+.values p { color: var(--slate); font-size: 16px; }
+@media (max-width: 960px) { .values .vgrid { grid-template-columns: 1fr 1fr; gap: 28px 32px; } }
+@media (max-width: 560px) { .values .vgrid { grid-template-columns: 1fr; } }
+.world > * { min-width: 0; }
+.world { margin-top: 72px; background: var(--navy); color: var(--foam); border-radius: 6px; padding: clamp(28px, 4vw, 56px); display: grid; gap: 36px; }
+.world .kicker { color: var(--sea); margin-bottom: 10px; }
+.world h3 { font-size: clamp(30px, 3.4vw, 46px); }
+.legs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--sea); }
+.legs li { padding: 22px 28px 0 0; display: grid; gap: 6px; align-content: start; position: relative; }
+.legs li::before { content: ""; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--navy); border: 2px solid var(--sea); }
+.legs li:last-child::before { background: var(--sea); }
+.legs .when { font-family: var(--display); font-size: 44px; font-weight: 600; color: var(--sea); line-height: 1; }
+.legs b { font-size: 19px; }
+.legs li > span:last-child { color: #C9D4DE; font-size: 16px; }
+.media { margin: 0; display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 8px 48px; align-items: end; border-top: 1px solid rgba(242,244,243,.2); padding-top: 28px; }
+.media dt { font-family: var(--display); font-size: clamp(36px, 4vw, 56px); font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+.media dd { margin: 4px 0 0; color: #C9D4DE; font-size: 15px; }
+.media .src { font-size: 13px; color: #8A9BAD; justify-self: end; max-width: 26ch; text-align: right; }
+@media (max-width: 860px) { .legs { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--sea); } .legs li { padding: 0 0 26px 28px; } .legs li::before { top: 6px; left: -9px; } .media { grid-template-columns: repeat(3, 1fr); gap: 8px 16px; } .media dt { font-size: 30px; } .media .src { grid-column: 1 / -1; justify-self: start; text-align: left; } }
+.atelier-cta { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; flex-wrap: wrap; padding: 28px 32px; border-radius: 6px; background: var(--sea); color: var(--navy); text-decoration: none; transition: background .2s; }
+.atelier-cta > span:first-child { display: grid; gap: 6px; max-width: 60ch; }
+.atelier-cta .kicker { color: var(--navy); opacity: .75; }
+.atelier-cta b { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; }
+.atelier-cta .go { font-weight: 700; padding: 14px 24px; border-radius: 999px; background: var(--navy); color: var(--foam); white-space: nowrap; }
+.atelier-cta:hover { background: #63C4AF; }
+.levels dt span { display: block; font-family: var(--body); font-size: 15px; font-weight: 700; color: var(--blue); margin-top: 4px; }
+.levels .main { border-top: 2px solid var(--navy); }
+.levels .fisc { margin-top: 18px; font-size: 14px; color: var(--slate); }
+.hero-ctas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.hero-partner { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(242,244,243,.55); background: rgba(10,22,36,.35); backdrop-filter: blur(6px); transition: background .2s, color .2s; }
+.hero-partner:hover { background: var(--foam); color: var(--navy); }
+.teaser { margin-top: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px 48px; align-items: center; background: var(--navy); color: var(--foam); border-radius: 6px; overflow: hidden; }
+.teaser-text { padding: 32px 40px 32px 0; display: grid; gap: 14px; justify-items: start; }
+.teaser-text .kicker { color: var(--sea); }
+.teaser-text h3 { font-size: clamp(28px, 3vw, 42px); }
+.teaser-text p { color: #C9D4DE; }
+.btn-dark { display: inline-block; margin-top: 6px; padding: 14px 24px; border-radius: 999px; background: var(--sea); color: var(--navy); font-weight: 700; text-decoration: none; transition: background .2s; }
+.btn-dark:hover { background: var(--foam); }
+.ba { position: relative; aspect-ratio: 1600 / 926; overflow: hidden; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba img.before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; pointer-events: none; }
+.ba-line i { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: rgba(255,255,255,.9); box-shadow: 0 0 10px rgba(0,0,0,.35); }
+.ba-line i::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: var(--foam); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 15px; letter-spacing: 2px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.ba-tag { position: absolute; top: 14px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); pointer-events: none; }
+.ba-tag.l { left: 16px; } .ba-tag.r { right: 16px; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+@media (max-width: 900px) { .teaser { grid-template-columns: 1fr; } .teaser-text { padding: 0 24px 28px; } }
+/* Apparition au défilement */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+}
+/* Formulaire */
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; }
+.cform label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+.cform .full { grid-column: 1 / -1; }
+.cform input, .cform textarea { font: inherit; font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--foam); background: rgba(10,22,36,.6); border: 1px solid rgba(242,244,243,.35); border-radius: 4px; padding: 13px 14px; width: 100%; }
+.cform input:focus, .cform textarea:focus { outline: 2px solid var(--sea); outline-offset: 1px; border-color: var(--sea); }
+.cform textarea { min-height: 120px; resize: vertical; }
+.cform button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.cform .note { font-size: 14px; color: var(--mist); align-self: center; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 620px) { .cform { grid-template-columns: 1fr; } }
+.onboard { margin-top: 56px; display: flex; gap: 20px 48px; align-items: center; flex-wrap: wrap; }
+.onboard .names { display: flex; gap: 12px; flex-wrap: wrap; }
+.onboard .names span { font-family: var(--display); font-size: 26px; font-weight: 600; padding: 10px 22px; border: 1px solid #C7D2D0; border-radius: 999px; background: #FAFBFB; }
+
+/* Contact final */
+.final { position: relative; min-height: 86svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--navy); }
+.final > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.final::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(10,22,36,.96) 0%, rgba(10,22,36,.7) 45%, rgba(10,22,36,.2) 100%); }
+.final .wrap { position: relative; z-index: 2; padding-block: 120px 72px; display: grid; gap: 28px; }
+.final h2 { font-size: clamp(64px, 11vw, 170px); font-weight: 500; }
+.final .lead { font-size: clamp(19px, 2vw, 26px); color: var(--mist); max-width: 40ch; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: var(--sea); color: var(--navy); font-weight: 700; text-decoration: none; letter-spacing: .04em; width: fit-content; transition: background .2s; }
+.btn:hover { background: var(--foam); }
+.contacts { display: flex; gap: 22px 56px; flex-wrap: wrap; border-top: 1px solid rgba(242,244,243,.25); padding-top: 28px; }
+.contacts dt { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--sea); }
+.contacts dd { margin: 4px 0 0; font-size: 20px; font-weight: 600; }
+.contacts dd a { text-decoration: none; }
+.contacts dd a:hover { color: var(--sea); }
+footer { background: var(--night); padding-block: 28px; font-size: 13px; color: #8A9BAD; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Carnet de bord (aperçu sur l'accueil) */
+.live-pill { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 9px 14px; border-radius: 999px; background: rgba(255,107,74,.16); color: #FF8A6E; border: 1px solid rgba(255,107,74,.5); }
+.live-pill[hidden] { display: none; }
+.live-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF6B4A; }
+@media (prefers-reduced-motion: no-preference) { .live-pill::before { animation: lp 1.8s infinite; } @keyframes lp { 0% { box-shadow: 0 0 0 0 rgba(255,107,74,.6); } 70% { box-shadow: 0 0 0 9px rgba(255,107,74,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,74,0); } } }
+.nav .right { display: flex; align-items: center; gap: 12px; }
+.brand, .nav ul a, .nav .cta, .live-pill { white-space: nowrap; }
+@media (max-width: 1180px) { .nav ul { gap: 18px; } .nav ul a { letter-spacing: .12em; } }
+@media (max-width: 520px) { .live-pill { font-size: 11px; padding: 8px 11px; } .nav .cta { padding: 9px 13px; font-size: 12px; } }
+.home-carnet { background: var(--night); padding-block: clamp(80px, 11vw, 150px); }
+.hc-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 60px); }
+.hc-head .chap-head { margin: 0; }
+.hc-all { font-weight: 700; font-size: 15px; white-space: nowrap; padding: 14px 22px; border: 1px solid var(--foam); border-radius: 999px; text-decoration: none; transition: background .2s, color .2s; }
+.hc-all:hover { background: var(--foam); color: var(--navy); }
+.hc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.hc-card { display: grid; grid-template-rows: auto 1fr; background: var(--navy); border-radius: 6px; overflow: hidden; text-decoration: none; transition: transform .35s ease; }
+.hc-card:hover { transform: translateY(-4px); }
+.hc-card .ph { aspect-ratio: 4 / 3; overflow: hidden; }
+.hc-card .ph img { width: 100%; height: 100%; object-fit: cover; }
+.hc-card .tx { padding: 24px 24px 28px; display: grid; gap: 10px; align-content: start; }
+.hc-card .dt { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--sea); }
+.hc-card h3 { font-size: 27px; line-height: 1.15; }
+.hc-card p { color: #C9D4DE; font-size: 16px; }
+.hc-card.noph .tx { padding-top: 32px; }
+.hc-card.noph p { font-size: 18px; }
+.hc-letter { margin-top: 18px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px 40px; align-items: center; background: var(--foam); color: var(--navy); border-radius: 6px; padding: clamp(24px, 3.5vw, 40px); text-decoration: none; }
+.hc-letter .kicker { color: var(--blue); }
+.hc-letter .m { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--blue); margin-top: 6px; }
+.hc-letter b { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; display: block; }
+.hc-letter span.c { color: var(--slate); font-size: 16px; display: block; margin-top: 8px; max-width: 60ch; }
+.hc-letter .go { font-weight: 700; padding: 14px 24px; border-radius: 999px; background: var(--navy); color: var(--foam); white-space: nowrap; }
+.hc-letter:hover .go { background: var(--blue); }
+@media (max-width: 960px) { .hc-grid { grid-template-columns: 1fr 1fr; } .hc-grid > :nth-child(3) { display: none; } }
+@media (max-width: 620px) { .hc-grid { grid-template-columns: 1fr; } .hc-grid > :nth-child(3) { display: grid; } .hc-letter { grid-template-columns: 1fr; } }
+</style>
+<script>if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash))location.replace("/admin/"+location.hash);</script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Tom Goron</a>
+    <ul>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#saison">Saison 2026</a></li>
+      <li><a href="#cap">Cap 2032</a></li>
+      <li><a href="carnet.html">Carnet</a></li>
+      <li><a href="#presse">Presse</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="atelier.html">Atelier</a></li>
+    </ul>
+    <div class="right"><a class="live-pill" id="live-pill" href="carnet.html#course" hidden>En course</a><a class="cta" href="#contact">Me contacter</a></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/hero-orage.jpg" srcset="img/hero-orage-900.jpg 900w, img/hero-orage.jpg 1800w" sizes="100vw" fetchpriority="high" alt="Le Figaro 3 de Tom sous voiles, ciel d’orage">
+  <div class="wrap">
+    <p class="kicker">Skipper de course au large · Figaro 3</p>
+    <h1>Tom<br><em>Goron</em></h1>
+    <div class="bottom">
+      <p class="lead">Gagner la Solitaire du Figaro. Puis prendre le départ du Vendée Globe 2032.</p>
+      <div class="hero-ctas">
+        <a class="hero-partner" href="atelier.html">Votre marque sur mon bateau <span aria-hidden="true">→</span></a>
+        <a class="scroll" href="#manifeste"><span></span>Embarquer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="manifesto" id="manifeste">
+    <div class="wrap mani">
+      <div>
+      <p class="kicker" style="color:var(--blue);margin-bottom:32px">Tout a commencé là</p>
+      <p class="big">À 12 ans, j’ai traversé la Manche seul en Optimist. À l’arrivée, j’ai annoncé la suite : le tour du monde en solitaire. <span class="hl">En 2032, je serai au départ du Vendée Globe.</span></p>
+      <div class="sign"><b>Tom</b><span>20 ans, skipper en Figaro · originaire de la Côte d’Émeraude</span></div></div>
+      <figure class="kid"><img src="img/optimist.jpg" alt="Tom enfant, au rappel dans son Optimist" loading="lazy" width="1016" height="572"></figure>
+    </div>
+  </section>
+
+  <section class="chapter light" id="parcours">
+    <div class="wrap split">
+      <div class="photo"><img src="img/portrait.jpg" alt="Portrait de Tom au ponton, sous la pluie, bras croisés" loading="lazy"></div>
+      <div>
+        <div class="chap-head">
+          <h2>De Saint-Suliac au Figaro</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="when">2013<br>2020</span><div><h3>Optimist</h3><p>Club de Saint-Suliac dès 7 ans. À 12 ans, je traverse la Manche en Optimist en 14 h 20, un record.</p></div></li>
+          <li><span class="when">2020<br>2023</span><div><h3>29er</h3><p>Pôle Espoirs de La Baule. Champion d’Europe et vice-champion du monde moins de 17 ans en 2022.</p></div></li>
+          <li><span class="when">Depuis<br>2024</span><div><h3>Figaro 3</h3><p>Pôle France Finistère Course au Large. Trois Solitaires, et une seule idée en tête : la gagner.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter cinema" id="solitaire">
+    <img src="img/manche.jpg" alt="" loading="lazy" style="opacity:.5;object-position:50% 70%">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="kicker">La Solitaire du Figaro Paprec</p>
+        <h2>Trois éditions,<br>trois fois à l’arrivée</h2>
+      </div>
+      <div class="ranks">
+        <div><span class="yr">2024 · PREMIÈRE</span><span class="pos"><span class="cnt" data-n="14">14</span><sup>e</sup></span><p>2e bizuth. Vainqueur du défi Paprec sur l’étape 2.</p></div>
+        <div><span class="yr">2025</span><span class="pos"><span class="cnt" data-n="7">7</span><sup>e</sup></span><p>2e de l’étape 3. Trophée de la combativité Suzuki.</p></div>
+        <div><span class="yr">2026</span><span class="pos"><span class="cnt" data-n="12">12</span><sup>e</sup></span><p>Une édition où les planètes ne se sont pas alignées. Le reste de la saison dit mieux le niveau.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="saison" style="background:var(--navy)">
+    <div class="wrap season">
+      <div class="photo"><img src="img/bpgo.jpg" alt="Tom et Nicolas Lunven fêtent leur victoire sur le Trophée BPGO" loading="lazy"></div>
+      <div>
+        <div class="chap-head" style="margin-bottom:24px">
+          <p class="kicker">Saison 2026</p>
+        </div>
+        <div class="wins"><span class="cnt" data-n="4">4</span></div>
+        <p>victoires, en solo, en double et en équipage.</p>
+        <ul class="results">
+          <li><span class="p w">1er</span><div><b>Trophée BPGO</b><span>En double avec Nicolas Lunven</span></div></li>
+          <li><span class="p w">1er</span><div><b>Tour Voile</b><span>Équipe CMB Région Bretagne</span></div></li>
+          <li><span class="p w">1er</span><div><b>Spi Ouest-France</b><span>Avec Nicolas Lunven, Gildas Mahé, Victor Le Pape</span></div></li>
+          <li><span class="p w">1er</span><div><b>National Figaro</b><span>Avec Paul et Gaston Morvan</span></div></li>
+          <li><span class="p">2e</span><div><b>Trophée Laura Vergne</b><span>En double avec Nicolas Lunven</span></div></li>
+          <li><span class="p">4e</span><div><b>Solo Guy Cotten</b><span>En solitaire</span></div></li>
+          <li><span class="p">7e</span><div><b>Championnat de France</b><span>Figaro 3</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter cinema cap" id="cap">
+    <img src="img/orage-vertical.jpg" alt="Le Figaro de Tom sous un ciel d’orage, côte bretonne au loin" loading="lazy" style="opacity:.55;object-position:50% 40%">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="kicker">Le cap</p>
+        <h2>2027 est la première marche. La dernière s’appelle le Vendée Globe.</h2>
+      </div>
+      <div class="track">
+        <div><span class="when">2027</span><p>Jouer la victoire sur la Solitaire du Figaro, avec un budget enfin à la hauteur.</p></div>
+        <div><span class="when">2028</span><p>Gagner en Figaro, et lancer le projet IMOCA dès l’arrivée du Vendée Globe.</p></div>
+        <div><span class="when">2030</span><p>La Route du Rhum en IMOCA, et les qualifications en solitaire.</p></div>
+        <div><span class="when">Nov. 2032</span><p>Départ des Sables-d’Olonne pour le tour du monde, sans escale et sans assistance.</p></div>
+      </div>
+      <p class="note">Un partenaire qui monte à bord en 2027 peut faire toute la route avec moi. On fait le point ensemble à la fin de chaque saison.</p>
+    </div>
+  </section>
+
+  <section class="home-carnet" id="carnet">
+    <div class="wrap">
+      <div class="hc-head">
+        <div class="chap-head">
+          <p class="kicker">Carnet de bord</p>
+          <h2>Les nouvelles du bord</h2>
+        </div>
+        <a class="hc-all" href="carnet.html">Tout le carnet →</a>
+      </div>
+      <div class="hc-grid" id="hc-grid"></div>
+      <a class="hc-letter" id="hc-letter" href="carnet.html#lettres">
+        <span class="kicker">La lettre du mois</span>
+        <span><b>Courses, entraînements, coulisses : chaque mois, je fais le point.</b></span>
+        <span class="go">Lire la lettre →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Galerie photo">
+    <div class="mosaic">
+      <figure class="w2 h2"><img src="img/etrave.jpg" alt="Tom debout à l’étrave du Figaro" loading="lazy"></figure>
+      <figure class="h2"><img src="img/sourire.jpg" alt="Tom souriant au ponton, gilet de sauvetage" loading="lazy"></figure>
+      <figure><img src="img/vhf.jpg" alt="Tom à la VHF, en veste de quart" loading="lazy"></figure>
+      <figure><img src="img/voile.jpg" alt="Tom en train d’affaler une voile" loading="lazy"></figure>
+      <figure class="w2"><img src="img/solitaire-arrivee.jpg" alt="Tom fête son arrivée de la Solitaire du Figaro au champagne" loading="lazy"><figcaption>© A. Vrac / La Solitaire du Figaro Paprec</figcaption></figure>
+      <figure class="w2"><img src="img/gite.jpg" alt="Le Figaro à la gîte, Tom à l’avant" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="chapter press" id="presse">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="kicker">Revue de presse</p>
+        <h2>Ils en parlent</h2>
+      </div>
+      <a class="feature" href="https://fr.aleteia.org/2026/06/15/il-ne-faut-rien-lacher-tom-goron-20-ans-reve-deja-du-vendee-globe/" target="_blank" rel="noopener">
+        <div class="meta"><span class="src">Aleteia · 15 juin 2026</span><h3>« Il ne faut rien lâcher » : Tom Goron, 20 ans, rêve déjà du Vendée Globe</h3></div>
+        <span class="go">Lire l’article ↗</span>
+      </a>
+      <div class="grid">
+        <a class="item" href="https://figaronautisme.meteoconsult.fr/actus-nautisme-courses/solitaire-du-figaro/2026-05-15/88442-solitaire-du-figaro-paprec-tom-goron-20-ans-et-deja-lenvie-de-viser-plus-haut" target="_blank" rel="noopener"><span class="src">Le Figaro Nautisme</span><h3>Solitaire du Figaro Paprec : Tom Goron, 20 ans et déjà l’envie de viser plus haut</h3><span class="date">15 mai 2026 ↗</span></a>
+        <a class="item" href="https://sailorz.com/en/?p=71948" target="_blank" rel="noopener"><span class="src">Sailorz</span><h3>Tom Goron, portrait d’un talent précoce</h3><span class="date">Portrait · en anglais ↗</span></a>
+        <a class="item" href="https://www.actunautique.com/2018/06/a-12-ans-il-bat-le-record-de-traversee-de-la-manche-en-optimist.html" target="_blank" rel="noopener"><span class="src">ActuNautique</span><h3>À 12 ans, il bat le record de la traversée de la Manche en Optimist</h3><span class="date">29 juin 2018 ↗</span></a>
+      </div>
+      <p class="arch">Le record de la Manche en Optimist, en 2018, avait aussi été repris par l’AFP, Paris Match et CBS News.</p>
+    </div>
+  </section>
+
+  <section class="chapter mist" id="partenaires">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="kicker">Pour votre entreprise</p>
+        <h2>Votre marque, de la Solitaire au tour du monde</h2>
+      </div>
+      <p class="pitch-lead">Associer votre entreprise à un skipper de 20 ans, c’est raconter une histoire qui commence aujourd’hui sur le circuit Figaro et qui finit au départ du Vendée Globe. Vos clients et vos équipes la suivent course après course, et votre logo grandit avec elle.</p>
+
+      <div class="values">
+        <p class="kicker">Des valeurs à partager</p>
+        <div class="vgrid">
+          <div><h3>Ne rien lâcher</h3><p>Seul en mer pendant des jours, on se bat jusqu’à la ligne. Une 12e place sur la Solitaire 2026, puis quatre victoires dans la foulée.</p></div>
+          <div><h3>L’exigence</h3><p>En Figaro, tous les bateaux sont identiques : c’est le travail du marin qui fait la différence, pas le budget.</p></div>
+          <div><h3>Le collectif</h3><p>Seul à bord, jamais seul : victoires en double et en équipage, et un projet porté par le Pôle Finistère et toute une équipe à terre.</p></div>
+          <div><h3>L’innovation</h3><p>Je construis mes propres outils d’analyse de navigation et de routage avec la data et l’intelligence artificielle.</p></div>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <p class="kicker">Votre logo autour du monde</p>
+          <h3>Trois étapes, de plus en plus loin</h3>
+        </div>
+        <ol class="legs">
+          <li><span class="when">2027</span><b>Solitaire du Figaro</b><span>Les côtes de France et d’Europe, l’une des courses les plus médiatisées de la voile française.</span></li>
+          <li><span class="when">2030</span><b>Route du Rhum</b><span>De Saint-Malo à la Guadeloupe, en solitaire à travers l’Atlantique.</span></li>
+          <li><span class="when">2032</span><b>Vendée Globe</b><span>Le tour du monde en solitaire, sans escale, suivi partout sur la planète.</span></li>
+        </ol>
+        <dl class="media">
+          <div><dt>3&nbsp;619</dt><dd>articles de presse</dd></div>
+          <div><dt>111</dt><dd>reportages télé</dd></div>
+          <div><dt>6,7&nbsp;M</dt><dd>vues sur Instagram</dd></div>
+          <p class="src">La Solitaire du Figaro 2025, selon l’organisateur de la course.</p>
+        </dl>
+      </div>
+
+      <div class="teaser">
+        <div class="ba" id="ba" style="--pos: 50%">
+          <img src="img/atelier/teaser-apres.jpg" alt="Le Figaro de Tom aux couleurs d’une marque, exemple de déco" loading="lazy">
+          <img class="before" src="img/atelier/teaser-avant.jpg" alt="Le Figaro de Tom aujourd’hui, sans déco" loading="lazy">
+          <div class="ba-line" aria-hidden="true"><i></i></div>
+          <span class="ba-tag l" aria-hidden="true">Aujourd’hui</span><span class="ba-tag r" aria-hidden="true">Avec vous</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer le bateau aujourd’hui et avec votre marque" id="ba-range">
+        </div>
+        <div class="teaser-text">
+          <p class="kicker">L’atelier partenaire</p>
+          <h3>Voyez votre marque sur mon bateau</h3>
+          <p>Déposez votre logo : il se place sur mes vraies photos, à l’emplacement de votre formule, avec une déco à vos couleurs. Trente secondes, et vous vous projetez.</p>
+          <a class="btn-dark" href="atelier.html">Essayer avec mon logo →</a>
+        </div>
+      </div>
+
+      <p class="kicker" style="margin-top:72px">Ce que vous y gagnez</p>
+      <div class="why">
+        <div><div><h3>Votre marque sur l’eau</h3><p>Sur la coque, les voiles et les tenues, à chaque course du circuit Figaro, et relayée sur mes réseaux.</p></div></div>
+        <div><div><h3>Un projet qui dure</h3><p>De la Solitaire jusqu’au Vendée Globe, votre marque grandit avec le projet.</p></div></div>
+        <div><div><h3>Vos équipes à bord</h3><p>Sorties en mer, visites du bateau, interventions en entreprise.</p></div></div>
+        <div><div><h3>Des comptes rendus réguliers</h3><p>Après chaque course : résultats, retombées et images.</p></div></div>
+      </div>
+      <div class="levels">
+        <p class="kicker">Les formules · la place de partenaire titre est libre</p>
+        <dl>
+          <div class="main"><dt>Partenaire titre<span>250&nbsp;k€ / an</span></dt><dd>Le bateau porte votre nom : coque, voiles et tenues à vos couleurs, votre nom dans chaque classement.</dd></div>
+          <div><dt>Principal<span>100 – 150&nbsp;k€</span></dt><dd>Nom du bateau partagé, grandes zones sur la coque et la grand-voile.</dd></div>
+          <div><dt>Premium<span>25 – 70&nbsp;k€</span></dt><dd>Logo sur la coque et le spi, journées en mer pour vos équipes.</dd></div>
+        </dl>
+        <p class="fisc">Sponsoring déductible de votre résultat imposable. Mécénat possible via un fonds de dotation, avec 60&nbsp;% de réduction d’impôt.</p>
+      </div>
+      <div class="local">
+        <div>
+          <p class="kicker">Entreprises locales</p>
+          <h3>De 1&nbsp;000 à 15&nbsp;000&nbsp;€, vous êtes à bord</h3>
+          <p>Pas besoin d’être un grand groupe. Commerçants, artisans et PME de la Côte d’Émeraude et de Cornouaille : chaque soutien fait avancer le bateau.</p>
+        </div>
+        <ul>
+          <li>Votre logo en bas de la grand-voile, avec les entreprises de la région, et sur mes supports</li>
+          <li>Une sortie en mer ou une visite du bateau pour votre équipe</li>
+          <li>Une intervention dans votre entreprise et le suivi de chaque course</li>
+        </ul>
+        <a class="btn" href="#contact">Parlons-en</a>
+      </div>
+      <div class="crew">
+        <div>
+          <p class="kicker">Seul en mer, bien entouré à terre</p>
+          <p><b>Pôle France Finistère Course au Large</b> : Erwan Tabarly, Jeanne Grégoire, Yann Eliès. <b>AC Sailing</b> : Alexis Crépin, préparateur technique. <b>Effet Mer</b> : communication et relations presse.</p>
+          <a class="pole" href="https://www.polefinistere.com/" target="_blank" rel="noopener"><img src="img/pole-finistere.png" alt="Pôle Finistère Course au Large" width="261" height="80" loading="lazy"><span>Membre du Pôle Finistère Course au Large<br><u>www.polefinistere.com</u></span></a>
+        </div>
+        <blockquote class="quote">« Talentueux et travailleur. Son côté jovial donne envie d’embarquer avec lui. »<cite>Erwan Tabarly, coach</cite></blockquote>
+      </div>
+      <div class="onboard">
+        <p class="kicker">Ils m’accompagnent</p>
+        <div class="names"><span>Fonds de dotation L’Armandèche</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="final" id="contact">
+  <img src="img/figaro-paprec.jpg" alt="Le Figaro 3 au près" loading="lazy">
+  <div class="wrap">
+    <h2>On en parle&nbsp;?</h2>
+    <p class="lead">Laissez-moi un mot. Je viens vous présenter le projet chez vous, ou on se retrouve au ponton et on sort en mer.</p>
+    <form class="cform" name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web" id="contact-form">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <label for="f-nom">Nom<input id="f-nom" name="nom" type="text" autocomplete="name" required></label>
+      <label for="f-ent">Entreprise<input id="f-ent" name="entreprise" type="text" autocomplete="organization"></label>
+      <label for="f-mail">E-mail<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-tel">Téléphone (facultatif)<input id="f-tel" name="telephone" type="tel" autocomplete="tel"></label>
+      <label class="full" for="f-msg">Votre message<textarea id="f-msg" name="message" required></textarea></label>
+      <button class="btn" type="submit">Envoyer</button>
+      <p class="note" id="form-note">Je vous réponds personnellement, avec le dossier partenaires.</p>
+    </form>
+    <dl class="contacts">
+      <div><dt>Téléphone</dt><dd>06 98 26 67 13</dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:tgoronsailing@gmail.com">tgoronsailing@gmail.com</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/tomgoron/">@tomgoron</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tom-goron-999599255">Tom Goron</a></dd></div>
+      <div><dt>Basé à</dt><dd>Port-la-Forêt</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Tom Goron</span><a class="pole-f" href="https://www.polefinistere.com/" target="_blank" rel="noopener"><img src="img/pole-finistere.png" alt="Pôle Finistère Course au Large" width="261" height="80" loading="lazy"><span>www.polefinistere.com</span></a><span>Figaro 3 · IMOCA · Vendée Globe 2032</span></div>
+</footer>
+
+<script>
+(function () {
+  var ba = document.getElementById("ba"), br = document.getElementById("ba-range");
+  if (ba && br) {
+    br.addEventListener("input", function () { ba.style.setProperty("--pos", br.value + "%"); });
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var once = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; once.disconnect();
+        var t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 1600), v = 50 + 32 * Math.sin(k * Math.PI * 2) * (1 - k);
+          ba.style.setProperty("--pos", v + "%"); br.value = v; if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }, { threshold: .6 });
+      once.observe(ba);
+    }
+  }
+  var nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("solid", window.scrollY > 60); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  var f = document.getElementById("contact-form");
+  var live = /(^|\.)tomgoron\.com$|\.netlify\.app$/.test(location.hostname);
+  if (f && !live) f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("form-note").textContent = "Aperçu : le formulaire envoie les messages une fois le site en ligne sur tomgoron.com.";
+  });
+})();
+
+(function () {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js");
+  var els = document.querySelectorAll(".chap-head, .steps li, .ranks > div, .results li, .cap .track > div, .mosaic figure, .press .feature, .press .item, .hc-card, .hc-letter, .why > div, .local, .levels, .crew, .kid, .values .vgrid > div, .world, .teaser");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("rv"); io.observe(el); } });
+  var co = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      var n = +e.target.dataset.n, t0 = performance.now();
+      (function tick(t) { var k = Math.min(1, (t - t0) / 800); e.target.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll(".cnt").forEach(function (c) { if (c.getBoundingClientRect().top > innerHeight) co.observe(c); });
+})();
+</script>
+<script src="carnet.js"></script>
+<script>
+(function () {
+  var C = window.Carnet; if (!C) return;
+  var esc = C.esc;
+  C.withCache(function (d) {
+    var c = d.course, pill = document.getElementById("live-pill");
+    if (pill) {
+      pill.hidden = !(c.live && c.nom);
+      if (c.live && c.nom) { pill.textContent = "En direct"; pill.title = "En course : " + c.nom + " – suivre en direct"; }
+    }
+    var grid = document.getElementById("hc-grid");
+    grid.innerHTML = d.posts.slice(0, 3).map(function (p) {
+      var id = "post-" + C.slug((p.date || "") + "-" + (p.titre || ""));
+      return '<a class="hc-card' + (p.photo ? '' : ' noph') + '" href="carnet.html#' + id + '">' +
+        (p.photo ? '<span class="ph"><img src="' + esc(p.photo) + '" alt="" loading="lazy"></span>' : '') +
+        '<span class="tx"><span class="dt">' + esc(C.fmtDate(p.d)) + (p.course ? ' · ' + esc(p.course) : '') + '</span>' +
+        '<h3>' + esc(p.titre || '') + '</h3><p>' + esc(C.excerpt(p.texte, p.photo ? 120 : 220)) + '</p></span></a>';
+    }).join("");
+    var l = d.lettres[0], box = document.getElementById("hc-letter");
+    if (l) {
+      box.href = "carnet.html#" + l.id;
+      box.innerHTML = '<span><span class="kicker">La lettre du mois</span><span class="m" style="display:block">' + esc(l.mois) + '</span></span>' +
+        '<span><b>' + esc(l.titre) + '</b>' + (l.chapo ? '<span class="c">' + esc(C.excerpt(l.chapo, 180)) + '</span>' : '') + '</span>' +
+        '<span class="go">Lire la lettre →</span>';
+    }
+  });
+})();
+</script>
+</body>
+</html>

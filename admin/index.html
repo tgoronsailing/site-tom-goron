@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tableau de bord – Tom Goron</title>
+<link rel="icon" href="/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+:root { --navy:#0E2442; --night:#0A1624; --foam:#F2F4F3; --mist:#E3EAE8; --sea:#4FB7A1; --blue:#1F4E9C; --slate:#3E4A56; --live:#FF6B4A;
+  --display:"Fraunces",Georgia,serif; --body:"Public Sans","Helvetica Neue",Arial,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--foam); color: var(--navy); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
+header { background: var(--navy); color: var(--foam); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+.brand { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; }
+.brand span { font-family: var(--body); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--sea); margin-left: 10px; }
+.hdr-links { display: flex; gap: 10px; align-items: center; }
+.pill { font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(242,244,243,.5); background: transparent; color: inherit; cursor: pointer; }
+.pill:hover { background: var(--foam); color: var(--navy); }
+.hello { background: var(--navy); color: var(--foam); padding: 28px 0 56px; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--sea); margin: 0 0 10px; }
+h1, h2 { font-family: var(--display); font-weight: 500; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(38px, 6vw, 64px); }
+h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 18px; }
+.status { margin-top: 16px; color: #C9D4DE; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
+.status b { color: var(--foam); }
+.live { color: var(--live); font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -32px; }
+.tile { display: grid; gap: 8px; align-content: start; background: #fff; border: 1px solid #D3DCDA; border-radius: 8px; padding: 22px; text-decoration: none; box-shadow: 0 6px 20px rgba(14,36,66,.08); transition: transform .2s, border-color .2s; }
+.tile:hover { transform: translateY(-3px); border-color: var(--sea); }
+.tile .ic { font-size: 26px; }
+.tile b { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.15; }
+.tile span { color: var(--slate); font-size: 15px; }
+.tile.main { background: var(--sea); border-color: var(--sea); }
+.tile.main span { color: var(--navy); }
+section { padding-block: 48px 8px; }
+.card { background: #fff; border: 1px solid #D3DCDA; border-radius: 8px; padding: 24px; }
+.stats-frame { width: 100%; height: 900px; border: 0; border-radius: 8px; background: #fff; display: block; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px; border: 0; background: var(--navy); color: var(--foam); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--blue); }
+.btn.light { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+.btn.light:hover { background: var(--navy); color: var(--foam); }
+input[type=text] { font: inherit; padding: 12px 14px; border: 1px solid #B9C6C4; border-radius: 6px; min-width: 260px; flex: 1; }
+input[type=text]:focus { outline: 2px solid var(--sea); border-color: var(--sea); }
+.link-out { margin-top: 14px; font-family: ui-monospace, Consolas, monospace; font-size: 16px; background: var(--mist); padding: 12px 14px; border-radius: 6px; word-break: break-all; }
+.hint { color: var(--slate); font-size: 15px; margin: 6px 0 16px; max-width: 70ch; }
+.hist { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.hist li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #E3EAE8; padding-top: 6px; }
+.hist code { font-size: 14px; }
+.hist button { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 0; color: var(--blue); cursor: pointer; }
+.gate { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
+.gate p { color: var(--slate); margin: 14px 0 26px; }
+footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } .stats-frame { height: 1200px; } }
+@media (max-width: 480px) { .tiles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/admin/">Tom Goron<span>Tableau de bord</span></a>
+    <div class="hdr-links">
+      <a class="pill" href="/" target="_blank" rel="noopener">Voir le site ↗</a>
+      <button class="pill" id="logout" type="button" hidden>Déconnexion</button>
+    </div>
+  </div>
+</header>
+
+<div class="gate" id="gate">
+  <div>
+    <p class="kicker">Espace privé</p>
+    <h1>Tableau de bord</h1>
+    <p>Connecte-toi pour publier sur le carnet de bord et voir tes statistiques.</p>
+    <button class="btn" id="login" type="button">Se connecter</button>
+  </div>
+</div>
+
+<main id="app" hidden>
+  <div class="hello">
+    <div class="wrap">
+      <p class="kicker">Tableau de bord</p>
+      <h1 id="hi">Salut !</h1>
+      <div class="status" id="status">Chargement de l'état du site…</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tiles">
+      <a class="tile main" href="/admin/cms/#/collections/posts/new"><span class="ic">✍️</span><b>Nouveau post</b><span>Une nouvelle du bord, avec photo ou vidéo</span></a>
+      <a class="tile" href="/admin/cms/#/collections/lettres/new"><span class="ic">✉️</span><b>Lettre du mois</b><span>Faire le point du mois</span></a>
+      <a class="tile" href="/admin/cms/#/collections/reglages/entries/course"><span class="ic">🧭</span><b>Course en cours</b><span>Tracker, départ, mode « En direct »</span></a>
+      <a class="tile" href="/admin/cms/#/collections/posts"><span class="ic">📚</span><b>Tout gérer</b><span>Modifier ou retirer un post, une lettre</span></a>
+    </div>
+
+    <section id="stats">
+      <h2>Statistiques de visite</h2>
+      <div id="stats-box"></div>
+    </section>
+
+    <section id="prospects">
+      <h2>Liens prospects</h2>
+      <div class="card">
+        <p class="hint">Crée un lien personnalisé à mettre dans tes mails de prospection. Quand la personne clique, sa visite apparaît dans tes statistiques sous « Prospect : nom » (onglet <b>Événements</b>) : tu sais si elle a ouvert ton site et ce qu'elle a regardé.</p>
+        <div class="row">
+          <input type="text" id="p-name" placeholder="Nom de l'entreprise, ex. : Domaine des Ormes" autocomplete="off">
+          <select id="p-page" style="font:inherit;padding:12px;border:1px solid #B9C6C4;border-radius:6px">
+            <option value="/">Accueil</option>
+            <option value="/atelier">Atelier (logo sur le bateau)</option>
+            <option value="/carnet">Carnet de bord</option>
+          </select>
+          <button class="btn" id="p-make" type="button">Créer le lien</button>
+        </div>
+        <div id="p-out" hidden>
+          <div class="link-out" id="p-link"></div>
+          <div class="row" style="margin-top:12px"><button class="btn light" id="p-copy" type="button">Copier le lien</button></div>
+        </div>
+        <ul class="hist" id="p-hist"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Réglages</h2>
+      <div class="card">
+        <p class="hint" style="margin-top:0">Pour ne pas fausser tes statistiques, tes propres visites peuvent être ignorées. À activer sur chacun de tes appareils (ordi, téléphone).</p>
+        <button class="btn light" id="self" type="button"></button>
+      </div>
+    </section>
+  </div>
+  <footer><div class="wrap">Besoin d'aide ? Tout est expliqué dans chaque champ de l'éditeur. Le site se met à jour environ 1 minute après « Publier ».</div></footer>
+</main>
+
+<script>
+(function () {
+  // Lien de partage des statistiques Umami (rempli lors de la mise en place)
+  var STATS_URL = "";
+  var STATS_DASHBOARD = "https://cloud.umami.is/";
+
+  var id = window.netlifyIdentity;
+  function show(user) {
+    document.getElementById("gate").hidden = !!user;
+    document.getElementById("app").hidden = !user;
+    document.getElementById("logout").hidden = !user;
+    if (user) {
+      var name = (user.user_metadata && user.user_metadata.full_name) || (user.email || "").split("@")[0];
+      document.getElementById("hi").textContent = "Salut " + (name.split(/[ .]/)[0] || "") + " !";
+      loadStatus();
+    }
+  }
+  if (id) {
+    id.on("init", show);
+    id.on("login", function (u) { id.close(); show(u); });
+    id.on("logout", function () { show(null); });
+    id.init({ locale: "fr" });
+  } else {
+    document.querySelector(".gate p").textContent = "La connexion n'a pas pu se charger. Vérifie ta connexion internet et recharge la page.";
+  }
+  document.getElementById("login").onclick = function () { id && id.open("login"); };
+  document.getElementById("logout").onclick = function () { id && id.logout(); };
+
+  // État du site
+  function loadStatus() {
+    var st = document.getElementById("status");
+    fetch("/carnet-data.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+      var c = d.course || {}, parts = [];
+      var g = d.genere ? new Date(d.genere) : null;
+      if (g) parts.push("Site mis à jour le <b>" + g.toLocaleDateString("fr-FR") + " à " + g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "</b>");
+      parts.push("<b>" + (d.posts || []).length + "</b> posts · <b>" + (d.lettres || []).length + "</b> lettres");
+      if (c.en_course && c.nom) parts.push('<span class="live">● En direct : ' + esc(c.nom) + "</span>");
+      else if (c.nom) parts.push("Prochaine course : <b>" + esc(c.nom) + "</b>");
+      st.innerHTML = parts.map(function (p) { return "<span>" + p + "</span>"; }).join("");
+    }).catch(function () { st.textContent = "Le site n'a pas encore de contenu publié."; });
+  }
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // Statistiques
+  var box = document.getElementById("stats-box");
+  if (STATS_URL) {
+    box.innerHTML = '<div class="row" style="margin-bottom:14px"><a class="btn" href="' + STATS_DASHBOARD + '" target="_blank" rel="noopener">Ouvrir les stats en grand ↗</a></div>' +
+      '<iframe class="stats-frame" src="' + STATS_URL + '" title="Statistiques de visite" loading="lazy"></iframe>';
+  } else {
+    box.innerHTML = '<div class="card"><p class="hint" style="margin:0">Les statistiques s\'afficheront ici dès qu\'elles seront branchées.</p></div>';
+  }
+
+  // Liens prospects
+  var KEY = "tg-liens-prospects";
+  function slug(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40); }
+  function hist() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function renderHist() {
+    var h = hist();
+    document.getElementById("p-hist").innerHTML = h.length ? h.slice(0, 12).map(function (x) {
+      return "<li><span><b>" + esc(x.nom) + "</b> · <code>" + esc(x.url) + "</code></span><button type=\"button\" data-u=\"" + esc(x.url) + "\">Copier</button></li>";
+    }).join("") : "";
+  }
+  function copy(t, btn) {
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      var o = btn.textContent; btn.textContent = "Copié ✓"; setTimeout(function () { btn.textContent = o; }, 1500);
+    }, function () { window.getSelection && document.getElementById("p-link").focus(); });
+  }
+  document.getElementById("p-make").onclick = function () {
+    var nom = document.getElementById("p-name").value.trim(), s = slug(nom);
+    if (!s) { document.getElementById("p-name").focus(); return; }
+    var url = "https://tomgoron.com" + document.getElementById("p-page").value + "?p=" + s;
+    document.getElementById("p-link").textContent = url;
+    document.getElementById("p-out").hidden = false;
+    var h = hist().filter(function (x) { return x.url !== url; }); h.unshift({ nom: nom, url: url });
+    try { localStorage.setItem(KEY, JSON.stringify(h.slice(0, 50))); } catch (e) {}
+    renderHist();
+  };
+  document.getElementById("p-name").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("p-make").click(); });
+  document.getElementById("p-copy").onclick = function () { copy(document.getElementById("p-link").textContent, this); };
+  document.getElementById("p-hist").onclick = function (e) { var b = e.target.closest("button"); if (b) copy(b.getAttribute("data-u"), b); };
+  renderHist();
+
+  // Ne pas compter mes visites
+  var selfBtn = document.getElementById("self");
+  function selfLabel() {
+    var off = false; try { off = !!localStorage.getItem("umami.disabled"); } catch (e) {}
+    selfBtn.textContent = off ? "✓ Mes visites sont ignorées sur cet appareil (cliquer pour annuler)" : "Ignorer mes visites sur cet appareil";
+  }
+  selfBtn.onclick = function () {
+    try { localStorage.getItem("umami.disabled") ? localStorage.removeItem("umami.disabled") : localStorage.setItem("umami.disabled", "1"); } catch (e) {}
+    selfLabel();
+  };
+  selfLabel();
+})();
+</script>
+</body>
+</html>

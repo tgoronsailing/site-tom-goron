@@ -1,0 +1,100 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Carnet : nouveau {{collection}} « {{slug}} »"
+    update: "Carnet : modification {{collection}} « {{slug}} »"
+    delete: "Carnet : suppression {{collection}} « {{slug}} »"
+    uploadMedia: "Carnet : photo {{path}}"
+    deleteMedia: "Carnet : suppression photo {{path}}"
+
+locale: fr
+publish_mode: simple
+site_url: https://tomgoron.com
+display_url: https://tomgoron.com/carnet
+logo_url: /favicon-192.png
+media_folder: img/carnet
+public_folder: /img/carnet
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: posts
+    label: "Posts du carnet"
+    label_singular: "post"
+    description: "Les nouvelles du bord. Pendant les courses : un post par jour ou à chaque temps fort. Le site se met à jour environ 1 minute après « Publier »."
+    folder: content/posts
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titre
+    summary: "{{date | date('DD/MM/YYYY')}} · {{titre}}"
+    sortable_fields: [date, titre]
+    view_groups:
+      - label: Course
+        field: course
+    fields:
+      - { label: "Titre", name: titre, widget: string }
+      - { label: "Date et heure", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm", picker_utc: false }
+      - label: "Texte"
+        name: texte
+        widget: markdown
+        modes: [rich_text]
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+        hint: "Écris comme dans un mail. Entrée = nouveau paragraphe."
+      - { label: "Photo", name: photo, widget: image, required: false, choose_url: false, hint: "Depuis ton téléphone ou ton ordi. Une seule photo, la plus belle !" }
+      - { label: "Vidéo (lien YouTube ou Instagram)", name: video, widget: string, required: false, hint: "Colle le lien d'une vidéo YouTube ou d'un post Instagram : elle s'affichera dans le post." }
+      - { label: "Course", name: course, widget: string, required: false, hint: "Ex. : Solitaire du Figaro. Sert à regrouper les posts d'une même course. Laisse vide hors course." }
+      - { label: "Signé", name: signe, widget: select, options: ["Tom", "L'équipe à terre"], default: "Tom" }
+      - { label: "Publié sur le site", name: publier, widget: boolean, default: true, hint: "Décoche pour retirer le post du site sans le supprimer." }
+
+  - name: lettres
+    label: "Lettres du mois"
+    label_singular: "lettre"
+    description: "Une lettre par mois pour faire le point. Elle s'affiche en grand sur la page Carnet de bord (aucun mail n'est envoyé)."
+    folder: content/lettres
+    create: true
+    extension: json
+    format: json
+    slug: "{{fields.mois}}"
+    identifier_field: titre
+    summary: "{{mois}} · {{titre}}"
+    sortable_fields: [mois, titre]
+    fields:
+      - { label: "Mois", name: mois, widget: datetime, format: "YYYY-MM", date_format: "MM/YYYY", time_format: false, hint: "Choisis n'importe quel jour du mois concerné." }
+      - { label: "Titre", name: titre, widget: string }
+      - { label: "Chapô (2-3 lignes d'intro)", name: chapo, widget: text }
+      - { label: "Photo de une", name: une, widget: image, required: false, choose_url: false }
+      - label: "Texte"
+        name: texte
+        widget: markdown
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-three, bulleted-list]
+        editor_components: []
+        hint: "Utilise « H3 » pour les intertitres."
+      - label: "Autres photos"
+        name: photos
+        widget: list
+        required: false
+        field: { label: "Photo", name: photo, widget: image, choose_url: false }
+      - { label: "Publiée sur le site", name: publier, widget: boolean, default: true }
+
+  - name: reglages
+    label: "Course en cours"
+    description: "À mettre à jour avant chaque course."
+    editor:
+      preview: false
+    files:
+      - name: course
+        label: "Course en cours / prochaine course"
+        file: content/course.json
+        fields:
+          - { label: "En course maintenant", name: en_course, widget: boolean, default: false, hint: "Coche le jour du départ : bandeau « En direct » + carte en haut du site. Décoche à l'arrivée." }
+          - { label: "Nom de la course", name: nom, widget: string, required: false, hint: "Ex. : Solitaire du Figaro Paprec. Laisse vide pour ne rien afficher." }
+          - { label: "Étape ou précision", name: etape, widget: string, required: false, hint: "Ex. : Étape 2 · Morlaix → Gijón" }
+          - { label: "Départ (date et heure)", name: depart, widget: datetime, required: false, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm", picker_utc: false, hint: "Avant le départ, le site affiche un compte à rebours." }
+          - { label: "Lien du tracker / de la carto", name: tracker, widget: string, required: false }
+          - { label: "Afficher la carte dans la page", name: carte, widget: boolean, default: true, hint: "Si la carte reste noire sur le site, décoche : seul le bouton « Suivre en direct » restera." }

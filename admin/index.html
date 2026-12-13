@@ -32,7 +32,7 @@ h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 18px; }
 .status { margin-top: 16px; color: #C9D4DE; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
 .status b { color: var(--foam); }
 .live { color: var(--live); font-weight: 700; }
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -32px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: -32px; }
 .tile { display: grid; gap: 8px; align-content: start; background: #fff; border: 1px solid #D3DCDA; border-radius: 8px; padding: 22px; text-decoration: none; box-shadow: 0 6px 20px rgba(14,36,66,.08); transition: transform .2s, border-color .2s; }
 .tile:hover { transform: translateY(-3px); border-color: var(--sea); }
 .tile .ic { font-size: 26px; }
@@ -95,10 +95,12 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
 
   <div class="wrap">
     <div class="tiles">
-      <a class="tile main" href="/admin/cms/#/collections/posts/new"><span class="ic">✍️</span><b>Nouvelle du bord</b><span>Une info courte, avec photo ou vidéo</span></a>
+      <a class="tile main" href="/admin/cms/#/collections/messages/new"><span class="ic">💬</span><b>Message rapide</b><span>Deux lignes, comme un SMS : « Départ sur l’eau ! »</span></a>
+      <a class="tile" href="/admin/cms/#/collections/posts/new"><span class="ic">✍️</span><b>Nouvelle du bord</b><span>Une info avec photos ou vidéo</span></a>
       <a class="tile" href="/admin/cms/#/collections/lettres/new"><span class="ic">✉️</span><b>Lettre du mois</b><span>Le récap du mois, plus long</span></a>
-      <a class="tile" href="/admin/cms/#/collections/courses"><span class="ic">🧭</span><b>Mes courses</b><span>Créer une fiche, passer « En course », mettre le résultat</span></a>
-      <a class="tile" href="/admin/cms/#/collections/posts"><span class="ic">📚</span><b>Tout gérer</b><span>Modifier ou retirer un post, une lettre</span></a>
+      <a class="tile" href="/admin/cms/#/collections/courses"><span class="ic">🧭</span><b>Mes courses</b><span>Fiche, « En course », résultat</span></a>
+      <a class="tile" href="/admin/cms/#/collections/presse"><span class="ic">📰</span><b>Presse</b><span>Ajouter un article, le kit presse</span></a>
+      <a class="tile" href="/admin/cms/#/collections/posts"><span class="ic">📚</span><b>Tout gérer</b><span>Modifier ou retirer un contenu</span></a>
     </div>
 
     <section id="stats">
@@ -147,8 +149,9 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
 <script>
 (function () {
   // Lien de partage des statistiques Umami (rempli lors de la mise en place)
+  // Pas de lien de partage public : le dépôt GitHub est public, les stats (et les noms de prospects) resteraient visibles.
   var STATS_URL = "";
-  var STATS_DASHBOARD = "https://cloud.umami.is/";
+  var STATS_DASHBOARD = "https://cloud.umami.is/analytics/eu/websites/27a95ccb-b96b-41ee-b2b1-684390ae5cf2";
 
   var id = window.netlifyIdentity;
   function show(user) {
@@ -181,7 +184,7 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
       var next = cs.filter(function (c) { return /venir/i.test(c.statut || ""); }).sort(function (a, b) { return String(a.depart).localeCompare(String(b.depart)); })[0];
       var g = d.genere ? new Date(d.genere) : null;
       if (g) parts.push("Carnet mis à jour le <b>" + g.toLocaleDateString("fr-FR") + " à " + g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "</b>");
-      parts.push("<b>" + (d.posts || []).length + "</b> nouvelles · <b>" + (d.lettres || []).length + "</b> lettres · <b>" + cs.length + "</b> courses");
+      parts.push("<b>" + (d.messages || []).length + "</b> messages · <b>" + (d.posts || []).length + "</b> nouvelles · <b>" + (d.lettres || []).length + "</b> lettres · <b>" + cs.length + "</b> courses");
       if (live) parts.push('<span class="live">● En direct : ' + esc(live.nom) + "</span>");
       else if (next) parts.push("Prochaine course : <b>" + esc(next.nom) + "</b>");
       st.innerHTML = parts.map(function (p) { return "<span>" + p + "</span>"; }).join("");
@@ -195,7 +198,10 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
     box.innerHTML = '<div class="row" style="margin-bottom:14px"><a class="btn" href="' + STATS_DASHBOARD + '" target="_blank" rel="noopener">Ouvrir les stats en grand ↗</a></div>' +
       '<iframe class="stats-frame" src="' + STATS_URL + '" title="Statistiques de visite" loading="lazy"></iframe>';
   } else {
-    box.innerHTML = '<div class="card"><p class="hint" style="margin:0">Les statistiques s\'afficheront ici dès qu\'elles seront branchées.</p></div>';
+    box.innerHTML = '<div class="card"><div class="row" style="justify-content:space-between;align-items:center">' +
+      '<p class="hint" style="margin:0;max-width:56ch">Visiteurs en direct, pages vues, d\'où ils viennent (LinkedIn, Google, Instagram…), pays et appareils. ' +
+      'Tes liens prospects apparaissent dans l\'onglet <b>Événements</b> (« Prospect : nom »). Connexion avec tgoronsailing@gmail.com.</p>' +
+      '<a class="btn" href="' + STATS_DASHBOARD + '" target="_blank" rel="noopener">Ouvrir mes statistiques ↗</a></div></div>';
   }
 
   // Liens prospects

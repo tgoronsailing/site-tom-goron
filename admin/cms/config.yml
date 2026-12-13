@@ -20,6 +20,32 @@ slug:
   clean_accents: true
 
 collections:
+  - name: messages
+    label: "Messages rapides"
+    label_singular: "message"
+    description: "Un message court, comme un SMS : « Départ sur l'eau ! », « Bouée passée en 3e ». L'heure se met toute seule. Il s'affiche en bulle sur le carnet (et sur la fiche de la course si tu la choisis). En ligne 2 à 5 minutes après « Publier »."
+    folder: content/messages
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    identifier_field: texte
+    summary: "{{date | date('DD/MM HH:mm')}} · {{texte}}"
+    sortable_fields: [date]
+    fields:
+      - { label: "Message", name: texte, widget: string, hint: "Une ou deux phrases. Les émojis marchent : ⛵🌊💨" }
+      - label: "Course"
+        name: course
+        widget: relation
+        collection: courses
+        search_fields: [nom]
+        value_field: "{{slug}}"
+        display_fields: [nom]
+        required: false
+        hint: "Facultatif : choisis la course pour que le message apparaisse aussi sur sa fiche."
+      - { label: "Date et heure", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm", picker_utc: false, hint: "Remplie automatiquement avec l'heure actuelle." }
+      - { label: "Publié sur le site", name: publier, widget: boolean, default: true }
+
   - name: posts
     label: "Nouvelles du bord"
     label_singular: "nouvelle"
@@ -45,7 +71,13 @@ collections:
         buttons: [bold, italic, link, bulleted-list]
         editor_components: []
         hint: "Écris comme dans un mail. Entrée = nouveau paragraphe."
-      - { label: "Photo", name: photo, widget: image, required: false, choose_url: false, hint: "Depuis ton téléphone ou ton ordi. Une seule photo, la plus belle !" }
+      - { label: "Photo principale", name: photo, widget: image, required: false, choose_url: false, hint: "Depuis ton téléphone ou ton ordi." }
+      - label: "Autres photos (galerie)"
+        name: photos
+        widget: list
+        required: false
+        hint: "Ajoute autant de photos que tu veux : elles s'affichent en galerie, et on peut les agrandir."
+        field: { label: "Photo", name: photo, widget: image, choose_url: false }
       - { label: "Vidéo (lien YouTube ou Instagram)", name: video, widget: string, required: false, hint: "Colle le lien d'une vidéo YouTube ou d'un post Instagram : elle s'affichera dans la nouvelle." }
       - label: "Course"
         name: course
@@ -94,7 +126,7 @@ collections:
   - name: courses
     label: "Mes courses"
     label_singular: "course"
-    description: "Une fiche par course, gardée pour toujours sur le site (carto, résultat, toutes les nouvelles de la course). Avant le départ : crée la fiche avec le statut « À venir » (compte à rebours). Le jour J : « En course » (bandeau rouge EN DIRECT sur tout le site). À l'arrivée : « Terminée » + ton résultat."
+    description: "Une fiche par course, gardée pour toujours sur le site (carto, résultat, toutes les nouvelles de la course). Avant le départ : crée la fiche avec le statut « À venir » (compte à rebours). Le jour J : « En course » (bandeau rouge EN DIRECT sur tout le site). À l'arrivée : « Terminée » + ton résultat. À savoir : créer ou supprimer une fiche remet le site en ligne (15 crédits Netlify, pour que Google trouve la page) ; la modifier ne coûte rien."
     folder: content/courses
     create: true
     extension: json
@@ -113,6 +145,21 @@ collections:
       - { label: "Résultat", name: resultat, widget: string, required: false, hint: "Ex. : 3e, ou 3e sur 34. À remplir à l'arrivée." }
       - { label: "Photo de la course", name: photo, widget: image, required: false, choose_url: false }
       - { label: "Capture de la trace finale", name: trace, widget: image, required: false, choose_url: false, hint: "À l'arrivée, fais une capture d'écran de la carto avec ta trace : elle restera visible même si le tracker disparaît un jour." }
+      - { label: "Format", name: format, widget: select, options: ["En solitaire", "En double", "En équipage"], required: false }
+      - { label: "Bateau", name: bateau, widget: string, required: false, default: "Figaro Beneteau 3" }
+      - { label: "Parcours", name: parcours, widget: string, required: false, hint: "Ex. : 4 étapes · Saint-Nazaire → Cherbourg" }
+      - { label: "Distance", name: distance, widget: string, required: false, hint: "Ex. : environ 2 000 milles (3 700 km)" }
+      - { label: "Durée", name: duree, widget: string, required: false, hint: "Ex. : 4 semaines, dont 10 jours en mer" }
+      - { label: "Concurrents", name: concurrents, widget: string, required: false, hint: "Ex. : 34 skippers" }
+      - { label: "Carte du parcours", name: carte_parcours, widget: image, required: false, choose_url: false, hint: "Une image du parcours (souvent fournie par l'organisateur)." }
+      - label: "Comprendre la course"
+        name: explication
+        widget: markdown
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-three, bulleted-list]
+        editor_components: []
+        required: false
+        hint: "Expliqué simplement, pour ceux qui découvrent : comment ça se passe, comment se lit le classement, les mots à connaître."
       - label: "Résumé"
         name: resume
         widget: markdown
@@ -121,3 +168,53 @@ collections:
         editor_components: []
         required: false
         hint: "Quelques lignes : le parcours, l'enjeu, puis le bilan à l'arrivée."
+
+  - name: presse
+    label: "Presse : ils en parlent"
+    label_singular: "article"
+    description: "Les articles, reportages et interviews. Ils s'affichent sur l'accueil (« Ils en parlent ») et sur la page Presse."
+    folder: content/presse
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    identifier_field: titre
+    summary: "{{media}} · {{titre}}"
+    sortable_fields: [date, media]
+    fields:
+      - { label: "Titre de l'article", name: titre, widget: string }
+      - { label: "Média", name: media, widget: string, hint: "Ex. : Ouest-France, Le Figaro Nautisme, France 3 Bretagne" }
+      - { label: "Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - { label: "Lien", name: lien, widget: string, required: false, hint: "L'adresse de l'article ou de la vidéo." }
+      - { label: "À la une", name: une, widget: boolean, default: false, hint: "Coché : affiché en grand en premier sur l'accueil (un seul à la fois de préférence)." }
+      - { label: "Précision", name: note, widget: string, required: false, hint: "Ex. : Portrait · en anglais, ou Reportage télé" }
+      - { label: "Publié sur le site", name: publier, widget: boolean, default: true }
+
+  - name: kitpresse
+    label: "Kit presse"
+    description: "Ce que les journalistes trouvent sur tomgoron.com/presse."
+    editor:
+      preview: false
+    files:
+      - name: kit
+        label: "Kit presse"
+        file: content/kit.json
+        fields:
+          - { label: "Bio courte (3-4 lignes)", name: bio_courte, widget: text }
+          - { label: "Bio longue", name: bio_longue, widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [], required: false }
+          - label: "Palmarès"
+            name: palmares
+            widget: list
+            summary: "{{annee}} · {{resultat}}"
+            fields:
+              - { label: "Année", name: annee, widget: string }
+              - { label: "Résultat", name: resultat, widget: string, hint: "Ex. : 1er du Trophée BPGO (en double avec Nicolas Lunven)" }
+          - { label: "Contact presse", name: contact, widget: text, hint: "Nom, téléphone, e-mail" }
+          - label: "Photos à télécharger (haute définition)"
+            name: photos
+            widget: list
+            summary: "{{legende}}"
+            fields:
+              - { label: "Photo (la plus grande possible)", name: photo, widget: image, choose_url: false }
+              - { label: "Légende", name: legende, widget: string, required: false }
+              - { label: "Crédit photo (obligatoire)", name: credit, widget: string, hint: "Ex. : © A. Vrac / La Solitaire du Figaro Paprec. Ne mets que des photos que tu as le droit de diffuser." }

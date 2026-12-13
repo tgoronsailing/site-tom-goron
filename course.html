@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course – Tom Goron, skipper</title>
+<!--SEO-->
 <meta name="description" content="Suivez la course de Tom Goron, skipper en Figaro : carte, nouvelles du bord étape par étape et résultat.">
 <meta property="og:title" content="En course avec Tom Goron">
 <meta property="og:description" content="Les nouvelles du bord, la carte des courses en direct et la lettre du mois.">
@@ -200,6 +201,25 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 .pole-f img { width: 110px; height: auto; filter: brightness(0) invert(1); opacity: .85; }
 .pole-f:hover { color: var(--foam); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* La course en bref */
+.bref { background: var(--foam); color: var(--navy); padding-block: clamp(64px, 8vw, 110px); }
+.bref .kicker { color: var(--blue); }
+.bref h2 { font-size: clamp(38px, 5vw, 68px); margin: 12px 0 32px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0; }
+.facts div { background: #fff; border: 1px solid #D3DCDA; border-radius: 8px; padding: 20px 22px; }
+.facts dt { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+.facts dd { margin: 0; font-family: var(--display); font-size: 26px; line-height: 1.2; }
+.bref .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 40px; align-items: start; }
+.bref .expl { display: grid; gap: 14px; font-size: 19px; color: #26323E; }
+.bref .expl h3 { font-size: 28px; margin-top: 8px; color: var(--navy); }
+.bref .expl a { color: var(--blue); }
+.bref figure { margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid #D3DCDA; background: #fff; }
+.bref figcaption { padding: 10px 14px; font-size: 14px; color: var(--slate); }
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; } .bref .split2 { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+.c-msgs { margin-bottom: 48px; }
+.c-msgs .kicker { margin-bottom: 18px; }
+
 /* Fiche course */
 .hero .status { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; background: rgba(10,22,36,.6); }
 .hero .status.live { background: var(--live); color: var(--night); }
@@ -229,7 +249,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <li><a href="/#parcours">Parcours</a></li>
       <li><a href="/#saison">Saison 2026</a></li>
       <li><a href="/#cap">Cap 2032</a></li>
-      <li><a href="/#partenaires">Partenaires</a></li>
+      <li><a href="/partenaires">Partenaires</a></li>
+      <li><a href="/presse">Presse</a></li>
       <li><a href="/atelier">Atelier</a></li>
     </ul>
     <div class="right"><a class="follow-btn" id="follow-btn" href="/carnet">Suivre Tom</a><a class="cta" href="/#contact"><span class="l">Me contacter</span><span class="s">Contact</span></a></div>
@@ -237,17 +258,18 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 </header>
 
 <section class="hero" id="top">
-  <img id="c-img" src="img/etrave.jpg" alt="" fetchpriority="high">
+  <img id="c-img" src="/img/etrave.jpg" alt="" fetchpriority="high">
   <div class="wrap" id="c-head">
-    <p class="kicker">Course</p>
-    <h1 class="cname">Chargement…</h1>
+    <!--HEAD--><p class="kicker">Course</p>
+    <h1 class="cname">Chargement…</h1><!--/HEAD-->
   </div>
 </section>
 
 <main>
   <section class="race" id="c-live" hidden></section>
+  <section class="bref" id="bref" hidden></section>
   <section class="cbody">
-    <div class="wrap" id="c-body"><div class="skel"></div></div>
+    <div class="wrap" id="c-body"><!--BODY--><div class="skel"></div><!--/BODY--></div>
   </section>
   <section class="feed" id="fil" style="padding-top:0">
     <div class="wrap">
@@ -255,6 +277,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
         <p class="kicker">Les nouvelles de la course</p>
         <h2>Étape par étape</h2>
       </div>
+      <div class="c-msgs" id="c-msgs" hidden></div>
       <div class="order" id="order" hidden role="group" aria-label="Ordre d'affichage">
         <div class="filters" style="margin-bottom:28px"><button type="button" data-o="desc">Les plus récentes d'abord</button><button type="button" data-o="asc">Depuis le départ</button></div>
       </div>
@@ -271,7 +294,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Tom Goron</span><a class="pole-f" href="https://www.polefinistere.com/" target="_blank" rel="noopener"><img src="img/pole-finistere.png" alt="Pôle Finistère Course au Large" width="261" height="80" loading="lazy"><span>www.polefinistere.com</span></a><span>Figaro 3 · IMOCA · Vendée Globe 2032</span></div>
+  <div class="wrap"><span>© 2026 Tom Goron</span><a class="pole-f" href="https://www.polefinistere.com/" target="_blank" rel="noopener"><img src="/img/pole-finistere.png" alt="Pôle Finistère Course au Large" width="261" height="80" loading="lazy"><span>www.polefinistere.com</span></a><span>Figaro 3 · IMOCA · Vendée Globe 2032</span></div>
 </footer>
 
 <script src="/carnet.js"></script>
@@ -282,23 +305,11 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   function onScroll() { nav.classList.toggle("solid", window.scrollY > 60); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   var MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-  var slug = new URLSearchParams(location.search).get("c") || "", data = null, order = null, timer = null;
+  var slug = window.COURSE_SLUG || new URLSearchParams(location.search).get("c") || (location.pathname.match(/\/courses\/([^/]+)/) || [])[1] || "", data = null, order = null, timer = null;
 
   function resHtml(r) {
     var m = String(r || "").match(/^(\d+)\s*(e|er|ère|eme|ème)?\b(.*)$/i);
     return m ? '<div class="res"><b>' + m[1] + '<sup>' + (m[1] === "1" ? "er" : "e") + '</sup></b><span>' + esc(m[3].trim() || "Classement final") + '</span></div>' : '<div class="res"><span>' + esc(r) + '</span></div>';
-  }
-  function postHtml(p) {
-    var d = p.d;
-    var h = '<li class="post"><div class="when">';
-    if (d) h += '<span class="day">' + d.getDate() + '</span><span class="mon">' + MOIS_LONG[d.getMonth()] + " " + d.getFullYear() + (d.getHours() || d.getMinutes() ? " · " + d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0") : "") + '</span>';
-    h += '</div><div class="body">';
-    if (p.titre) h += '<h3>' + esc(p.titre) + '</h3>';
-    if (p.texte) h += '<div class="txt">' + C.rich(p.texte) + '</div>';
-    if (p.photo) h += '<figure><img src="' + esc(p.photo) + '" alt="' + esc(p.titre || "Photo du bord") + '" loading="lazy"></figure>';
-    if (p.video) h += C.videoHtml(p.video);
-    if (p.signe) h += '<p class="sig">Signé <b>' + esc(p.signe) + '</b></p>';
-    return h + '</div></li>';
   }
   function renderPosts(c) {
     var list = data.posts.filter(function (p) { return p.courseSlug === c.slug; });
@@ -306,7 +317,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     var box = document.getElementById("order");
     box.hidden = list.length < 2;
     box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-o") === order)); });
-    document.getElementById("posts").innerHTML = list.length ? list.map(postHtml).join("") :
+    document.getElementById("posts").innerHTML = list.length ? list.map(function (p) { return C.postHtml(p, { tag: false }); }).join("") :
       '<li class="state">' + (c.statut === "avenir" ? "Les nouvelles arriveront ici dès le départ." : "Pas encore de nouvelles pour cette course.") + '</li>';
   }
   document.getElementById("order").addEventListener("click", function (e) {
@@ -362,6 +373,26 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     if (c.trace) b += '<figure class="trace"><img src="' + esc(c.trace) + '" alt="Trace de la course sur la carte" loading="lazy"><figcaption>Ma trace sur ' + esc(c.nom) + '</figcaption></figure>';
     var body = document.getElementById("c-body");
     body.innerHTML = b; body.parentNode.hidden = !b;
+
+    // Messages du bord de cette course
+    var msgs = d.messages.filter(function (m) { return m.courseSlug === c.slug; });
+    var cm = document.getElementById("c-msgs");
+    cm.hidden = !msgs.length;
+    if (msgs.length) cm.innerHTML = '<p class="kicker">Messages du bord</p>' + C.messagesHtml(msgs.slice(0, 8), { course: false });
+
+    // La course en bref
+    var facts = [["Format", c.format], ["Bateau", c.bateau], ["Parcours", c.parcours], ["Distance", c.distance], ["Durée", c.duree], ["Concurrents", c.concurrents]]
+      .filter(function (f) { return f[1]; });
+    var bref = document.getElementById("bref");
+    if (facts.length || c.explication || c.carteParcours) {
+      var bh = '<div class="wrap"><p class="kicker">Pour tout comprendre</p><h2>La course en bref</h2>';
+      if (facts.length) bh += '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join("") + '</dl>';
+      if (c.explication || c.carteParcours) {
+        bh += '<div class="split2">' + (c.explication ? '<div class="expl">' + C.rich(c.explication, true) + '</div>' : '<div></div>') +
+          (c.carteParcours ? '<figure><button type="button" class="cb-ph" data-gal="' + esc(c.carteParcours) + '" data-i="0" aria-label="Agrandir la carte du parcours" style="width:100%"><img src="' + esc(c.carteParcours) + '" alt="Carte du parcours de ' + esc(c.nom) + '"></button><figcaption>Le parcours (touchez pour agrandir)</figcaption></figure>' : '') + '</div>';
+      }
+      bref.innerHTML = bh + '</div>'; bref.hidden = false;
+    } else bref.hidden = true;
 
     renderPosts(c);
 

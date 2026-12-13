@@ -1,7 +1,7 @@
 /* Statistiques de visite (Umami : sans cookies, sans bandeau, conforme RGPD)
    + liens prospects : tomgoron.com/?p=nom-entreprise */
 (function () {
-  var UMAMI_ID = ""; // identifiant du site dans Umami (rempli lors de la mise en place)
+  var UMAMI_ID = "27a95ccb-b96b-41ee-b2b1-684390ae5cf2"; // site « Tom Goron » dans Umami Cloud (compte tgoronsailing, région Europe)
 
   var p = null;
   try {

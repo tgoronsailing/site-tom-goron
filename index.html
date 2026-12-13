@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="CEB02hJmksHBa9L7B1aBCBrLNvy1fbL-47gb7SKhDW8" />
 <title>Tom Goron – Skipper de course au large</title>
-<meta name="description" content="Tom Goron, 20 ans, skipper de course au large en Figaro. Cap sur la Solitaire du Figaro 2027, puis le Vendée Globe 2032.">
+<meta name="description" content="Tom Goron, 20 ans, skipper de course au large en Figaro, basé à Port-la-Forêt. Objectif Solitaire du Figaro 2027 puis Vendée Globe 2032. Suivez ses courses, devenez partenaire.">
 <meta property="og:title" content="Tom Goron – Skipper">
 <meta property="og:description" content="20 ans, skipper en Figaro. Cap sur le Vendée Globe 2032.">
 <meta property="og:image" content="https://tomgoron.com/img/hero-orage.jpg">
@@ -390,9 +390,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <li><a href="#parcours">Parcours</a></li>
       <li><a href="#saison">Saison 2026</a></li>
       <li><a href="#cap">Cap 2032</a></li>
-      <li><a href="#presse">Presse</a></li>
-      <li><a href="#partenaires">Partenaires</a></li>
-      <li><a href="atelier.html">Atelier</a></li>
+      <li><a href="/partenaires">Partenaires</a></li>
+      <li><a href="/presse">Presse</a></li>
+      <li><a href="/atelier">Atelier</a></li>
     </ul>
     <div class="right"><a class="follow-btn" id="follow-btn" href="/carnet">Suivre Tom</a><a class="cta" href="#contact"><span class="l">Me contacter</span><span class="s">Contact</span></a></div>
   </div>
@@ -504,6 +504,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </div>
         <a class="hc-all" href="/carnet">Tout le carnet →</a>
       </div>
+      <div id="hc-msg" hidden style="margin-bottom:28px"></div>
       <div class="hc-grid" id="hc-grid"></div>
       <a class="hc-letter" id="hc-letter" href="/carnet#lettres">
         <span class="kicker">La lettre du mois</span>
@@ -530,7 +531,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <p class="kicker">Revue de presse</p>
         <h2>Ils en parlent</h2>
       </div>
-      <a class="feature" href="https://fr.aleteia.org/2026/06/15/il-ne-faut-rien-lacher-tom-goron-20-ans-reve-deja-du-vendee-globe/" target="_blank" rel="noopener">
+      <div id="press-list"><a class="feature" href="https://fr.aleteia.org/2026/06/15/il-ne-faut-rien-lacher-tom-goron-20-ans-reve-deja-du-vendee-globe/" target="_blank" rel="noopener">
         <div class="meta"><span class="src">Aleteia · 15 juin 2026</span><h3>« Il ne faut rien lâcher » : Tom Goron, 20 ans, rêve déjà du Vendée Globe</h3></div>
         <span class="go">Lire l’article ↗</span>
       </a>
@@ -539,7 +540,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="item" href="https://sailorz.com/en/?p=71948" target="_blank" rel="noopener"><span class="src">Sailorz</span><h3>Tom Goron, portrait d’un talent précoce</h3><span class="date">Portrait · en anglais ↗</span></a>
         <a class="item" href="https://www.actunautique.com/2018/06/a-12-ans-il-bat-le-record-de-traversee-de-la-manche-en-optimist.html" target="_blank" rel="noopener"><span class="src">ActuNautique</span><h3>À 12 ans, il bat le record de la traversée de la Manche en Optimist</h3><span class="date">29 juin 2018 ↗</span></a>
       </div>
-      <p class="arch">Le record de la Manche en Optimist, en 2018, avait aussi été repris par l’AFP, Paris Match et CBS News.</p>
+      </div>
+      <p class="arch">Le record de la Manche en Optimist, en 2018, avait aussi été repris par l’AFP, Paris Match et CBS News. <a href="/presse" style="color:var(--sea);font-weight:700">Espace presse : bio, palmarès, photos →</a></p>
     </div>
   </section>
 
@@ -726,13 +728,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     var fb = document.getElementById("follow-btn");
     if (fb && d.live) { fb.classList.add("live"); fb.textContent = "En direct"; fb.href = C.courseUrl(d.live); fb.title = d.live.nom + " : suivre la course"; }
     C.banner(d);
+    var recent = d.messages.filter(function (m) { return m.d && new Date() - m.d < 14 * 864e5; });
+    var hm = document.getElementById("hc-msg");
+    if (recent.length) { hm.innerHTML = '<p class="kicker" style="margin-bottom:14px">Dernier message du bord</p>' + C.messagesHtml(recent.slice(0, 1)); hm.hidden = false; }
+    if (d.presse.length) document.getElementById("press-list").innerHTML = C.pressHtml(d.presse, 4);
     var grid = document.getElementById("hc-grid");
     grid.innerHTML = d.fil.slice(0, 3).map(function (p) {
       var id = "post-" + C.slug((p.date || "") + "-" + (p.titre || ""));
-      return '<a class="hc-card' + (p.photo ? '' : ' noph') + '" href="/carnet#' + id + '">' +
-        (p.photo ? '<span class="ph"><img src="' + esc(p.photo) + '" alt="" loading="lazy"></span>' : '') +
+      var ph = p.photos[0];
+      return '<a class="hc-card' + (ph ? '' : ' noph') + '" href="' + (p.courseSlug && !p.fil ? C.courseUrl({ slug: p.courseSlug }) : '/carnet#' + id) + '">' +
+        (ph ? '<span class="ph"><img src="' + esc(ph) + '" alt="" loading="lazy"></span>' : '') +
         '<span class="tx"><span class="dt">' + esc(C.fmtDate(p.d)) + (p.course ? ' · ' + esc(p.course) : '') + '</span>' +
-        '<h3>' + esc(p.titre || '') + '</h3><p>' + esc(C.excerpt(p.texte, p.photo ? 120 : 220)) + '</p></span></a>';
+        '<h3>' + esc(p.titre || '') + '</h3><p>' + esc(C.excerpt(p.texte, ph ? 120 : 220)) + '</p></span></a>';
     }).join("");
     var l = d.lettres[0], box = document.getElementById("hc-letter");
     if (l) {

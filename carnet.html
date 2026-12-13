@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carnet de bord – Tom Goron, skipper</title>
+<title>Carnet de bord de Tom Goron – courses en direct, nouvelles et lettre du mois</title>
 <meta name="description" content="Suivez Tom Goron, skipper en Figaro : nouvelles pendant les courses, carte en direct, et la lettre du mois. Cap sur la Solitaire du Figaro 2027 et le Vendée Globe 2032.">
 <meta property="og:title" content="Carnet de bord – Tom Goron">
 <meta property="og:description" content="Les nouvelles du bord, la carte des courses en direct et la lettre du mois.">
@@ -166,6 +166,24 @@ p { margin: 0; }
 .letters .state a { color: var(--blue); }
 @media (max-width: 760px) { .archive a { grid-template-columns: 1fr; } .archive .go { display: none; } }
 
+/* Comment me suivre */
+.howto { background: var(--foam); color: var(--navy); padding-block: clamp(56px, 7vw, 88px); }
+.howto .kicker { color: var(--blue); }
+.howto h2 { font-size: clamp(34px, 4.6vw, 60px); margin: 12px 0 36px; }
+.steps3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: st; }
+.steps3 li { background: #fff; border: 1px solid #D3DCDA; border-radius: 8px; padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
+.steps3 li::before { counter-increment: st; content: counter(st); width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--foam); display: grid; place-items: center; font: 600 22px var(--display); }
+.steps3 b { font-family: var(--display); font-weight: 500; font-size: 25px; line-height: 1.15; }
+.steps3 span { color: var(--slate); font-size: 18px; }
+.steps3 .live-ex { display: inline-block; background: var(--live); color: var(--night); font-weight: 700; font-size: 13px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; }
+@media (max-width: 860px) { .steps3 { grid-template-columns: 1fr; } }
+/* Messages du bord */
+.bord { padding-block: clamp(56px, 7vw, 90px) 0; }
+.bord-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+.bord-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sea); box-shadow: 0 0 0 0 rgba(79,183,161,.6); }
+@media (prefers-reduced-motion: no-preference) { .bord-head .dot { animation: bd 2s infinite; } @keyframes bd { 70% { box-shadow: 0 0 0 10px rgba(79,183,161,0); } 100% { box-shadow: 0 0 0 0 rgba(79,183,161,0); } } }
+.bord-more { margin-top: 16px; font: inherit; font-size: 15px; font-weight: 700; color: var(--sea); background: none; border: 0; cursor: pointer; padding: 0; }
+
 /* Mes courses */
 .races { padding-block: clamp(72px, 10vw, 130px); background: var(--navy); }
 .rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -213,7 +231,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <li><a href="/#parcours">Parcours</a></li>
       <li><a href="/#saison">Saison 2026</a></li>
       <li><a href="/#cap">Cap 2032</a></li>
-      <li><a href="/#partenaires">Partenaires</a></li>
+      <li><a href="/partenaires">Partenaires</a></li>
+      <li><a href="/presse">Presse</a></li>
       <li><a href="/atelier">Atelier</a></li>
     </ul>
     <div class="right"><a class="follow-btn" id="follow-btn" href="/carnet" aria-current="page">Suivre Tom</a><a class="cta" href="/#contact"><span class="l">Me contacter</span><span class="s">Contact</span></a></div>
@@ -230,6 +249,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <a href="#fil">Les nouvelles</a>
       <a href="#lettres">La lettre du mois</a>
       <a href="#courses" id="jump-courses" hidden>Mes courses</a>
+      <a href="#suivre">Comment me suivre ?</a>
     </nav>
   </div>
 </section>
@@ -237,6 +257,26 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 <main>
   <!-- Rempli automatiquement depuis l'onglet « Course » du tableur -->
   <section class="race" id="course" hidden aria-live="polite"></section>
+
+  <section class="howto" id="suivre">
+    <div class="wrap">
+      <p class="kicker">Mode d’emploi</p>
+      <h2>Comment me suivre ?</h2>
+      <ol class="steps3">
+        <li><b>Pendant une course</b><span>Un bandeau <span class="live-ex">● EN DIRECT</span> apparaît en bas de l’écran. Touchez-le : vous arrivez sur la page de la course.</span></li>
+        <li><b>Sur la page de la course</b><span>La carte avec la position des bateaux, mes messages depuis la mer et les nouvelles, de la plus récente à la plus ancienne.</span></li>
+        <li><b>Le reste de l’année</b><span>Les nouvelles ci-dessous, et chaque mois une lettre pour faire le point. Les vidéos sont sur <a href="https://www.instagram.com/tomgoron/" target="_blank" rel="noopener" style="color:var(--blue)">Instagram</a>.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bord" id="bord" hidden>
+    <div class="wrap">
+      <div class="bord-head"><span class="dot" aria-hidden="true"></span><p class="kicker">Messages du bord</p></div>
+      <div id="msgs"></div>
+      <button type="button" class="bord-more" id="msgs-more" hidden>Voir les messages précédents</button>
+    </div>
+  </section>
 
   <section class="feed" id="fil">
     <div class="wrap">
@@ -335,6 +375,16 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     }
   }
 
+  /* ---------- Messages du bord ---------- */
+  var nbMsg = 5;
+  function renderMsgs(d) {
+    var sec = document.getElementById("bord");
+    sec.hidden = !d.messages.length;
+    document.getElementById("msgs").innerHTML = C.messagesHtml(d.messages.slice(0, nbMsg));
+    document.getElementById("msgs-more").hidden = d.messages.length <= nbMsg;
+  }
+  document.getElementById("msgs-more").addEventListener("click", function () { nbMsg += 10; renderMsgs(data); });
+
   /* ---------- Mes courses ---------- */
   function resHtml(r) {
     var m = String(r || "").match(/^(\d+)\s*(e|er|ère|eme|ème)?\b(.*)$/i);
@@ -348,7 +398,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       var img = c.photo || c.trace;
       return '<a class="rcard" href="' + C.courseUrl(c) + '"><span class="ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + badge + '</span>' +
         '<span class="tx"><h3>' + esc(c.nom) + '</h3>' + (c.statut === "fini" && c.resultat ? resHtml(c.resultat) : '') +
-        '<span class="meta">' + (c.depart ? "Départ le " + C.fmtDate(c.depart) : "") + (c.nb ? " · " + c.nb + " nouvelle" + (c.nb > 1 ? "s" : "") : "") + '</span></span></a>';
+        '<span class="meta">' + (c.format ? esc(c.format) + " · " : "") + (c.depart ? "Départ le " + C.fmtDate(c.depart) : "") + (c.nb ? " · " + c.nb + " nouvelle" + (c.nb > 1 ? "s" : "") : "") + '</span></span></a>';
     }).join("");
   }
 
@@ -362,24 +412,11 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       .concat(tags.map(function (t) { return '<button type="button" data-f="' + esc(t) + '" aria-pressed="' + (filter === t) + '">' + esc(t) + '</button>'; })).join("");
     box.hidden = false;
   }
-  function postHtml(p) {
-    var d = p.d;
-    var h = '<li class="post" id="post-' + C.slug((p.date || "") + "-" + (p.titre || "")) + '"><div class="when">';
-    if (d) h += '<span class="day">' + d.getDate() + '</span><span class="mon">' + MOIS_LONG[d.getMonth()] + " " + d.getFullYear() + (d.getHours() || d.getMinutes() ? " · " + d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0") : "") + '</span>';
-    if (p.course) h += p.courseSlug ? '<a class="tag" href="' + C.courseUrl({ slug: p.courseSlug }) + '">' + esc(p.course) + ' →</a>' : '<span class="tag">' + esc(p.course) + '</span>';
-    h += '</div><div class="body">';
-    if (p.titre) h += '<h3>' + esc(p.titre) + '</h3>';
-    if (p.texte) h += '<div class="txt">' + C.rich(p.texte) + '</div>';
-    if (p.photo) h += '<figure><img src="' + esc(p.photo) + '" alt="' + esc(p.titre || "Photo du bord") + '" loading="lazy"></figure>';
-    if (p.video) h += C.videoHtml(p.video);
-    if (p.signe) h += '<p class="sig">Signé <b>' + esc(p.signe) + '</b></p>';
-    return h + '</div></li>';
-  }
   function renderPosts() {
     var list = data.fil.filter(function (p) { return !filter || p.course === filter; });
     var ol = document.getElementById("posts"), more = document.getElementById("more");
     if (!list.length) { ol.innerHTML = '<li class="state">Pas encore de nouvelles ici. En attendant, suivez-moi sur <a href="https://www.instagram.com/tomgoron/" target="_blank" rel="noopener">Instagram</a>.</li>'; more.hidden = true; return; }
-    ol.innerHTML = list.slice(0, shown).map(postHtml).join("");
+    ol.innerHTML = list.slice(0, shown).map(function (p) { return C.postHtml(p); }).join("");
     more.hidden = list.length <= shown;
   }
   document.getElementById("more").addEventListener("click", function () { shown += PAGE; renderPosts(); });
@@ -436,6 +473,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     if (fb && d.live) { fb.classList.add("live"); fb.textContent = "En direct"; fb.href = C.courseUrl(d.live); fb.removeAttribute("aria-current"); }
     renderRace(d);
     renderCourses(d);
+    renderMsgs(d);
     C.banner(d);
     renderFilters(d.fil);
     renderPosts();

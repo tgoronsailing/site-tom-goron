@@ -95,7 +95,8 @@
     var posts = (raw.posts || []).filter(function (p) { return p.publier !== false; }).map(function (p, i) {
       return {
         titre: p.titre || "", texte: p.texte || "", date: p.date || "", d: parseDate(p.date), i: i,
-        photo: imgUrl(p.photo), video: p.video || "", course: (p.course || "").trim(), signe: p.signe || "", fil: p.fil !== false
+        photo: imgUrl(p.photo), photos: [p.photo].concat(p.photos || []).map(function (x) { return imgUrl(typeof x === "string" ? x : x && x.photo); }).filter(Boolean),
+        video: p.video || "", course: (p.course || "").trim(), signe: p.signe || "", fil: p.fil !== false
       };
     }).sort(function (a, b) { return (b.d ? +b.d : 0) - (a.d ? +a.d : 0) || a.i - b.i; });
     var lettres = (raw.lettres || []).filter(function (l) { return l.publier !== false; }).map(function (l) {
@@ -111,7 +112,9 @@
         slug: c.slug || slug(c.nom), nom: (c.nom || "").trim(), etape: c.etape || "", depart: parseDate(c.depart),
         statut: /cours/.test(st) ? "live" : /termin/.test(st) ? "fini" : "avenir",
         tracker: /^https?:\/\//.test(c.tracker || "") ? c.tracker : "", carte: c.carte !== false,
-        resultat: (c.resultat || "").trim(), photo: imgUrl(c.photo), trace: imgUrl(c.trace), resume: c.resume || ""
+        resultat: (c.resultat || "").trim(), photo: imgUrl(c.photo), trace: imgUrl(c.trace), resume: c.resume || "",
+        format: c.format || "", bateau: c.bateau || "", parcours: c.parcours || "", distance: c.distance || "",
+        duree: c.duree || "", concurrents: c.concurrents || "", carteParcours: imgUrl(c.carte_parcours), explication: c.explication || ""
       };
     }).filter(function (c) { return c.nom; })
       .sort(function (a, b) { return (b.depart ? +b.depart : 0) - (a.depart ? +a.depart : 0); });
@@ -126,9 +129,20 @@
     var live = courses.filter(function (c) { return c.statut === "live"; })[0] || null;
     var next = courses.filter(function (c) { return c.statut === "avenir" && c.depart && c.depart > new Date(); })
       .sort(function (a, b) { return a.depart - b.depart; })[0] || null;
+    var messages = (raw.messages || []).filter(function (m) { return m.publier !== false && m.texte; }).map(function (m) {
+      var c = bySlug[m.course];
+      return { texte: String(m.texte).trim(), d: parseDate(m.date), courseSlug: c ? c.slug : "", course: c ? c.nom : "" };
+    }).sort(function (a, b) { return (b.d ? +b.d : 0) - (a.d ? +a.d : 0); });
+    var presse = (raw.presse || []).filter(function (a) { return a.publier !== false && a.titre; }).map(function (a) {
+      return { titre: a.titre, media: a.media || "", d: parseDate(a.date), date: a.date || "", lien: /^https?:\/\//.test(a.lien || "") ? a.lien : "",
+        une: !!a.une, langue: a.langue || "", note: a.note || "", image: imgUrl(a.image) };
+    }).sort(function (a, b) { return (b.d ? +b.d : 0) - (a.d ? +a.d : 0); });
+    var k = raw.kit || {};
+    var kit = { bio: k.bio_courte || "", bioLongue: k.bio_longue || "", palmares: k.palmares || [], contact: k.contact || "",
+      photos: (k.photos || []).map(function (x) { return { src: imgUrl(x.photo), credit: x.credit || "", legende: x.legende || "" }; }).filter(function (x) { return x.src; }) };
     // « fil » = les nouvelles du carnet : toutes celles sans course, + celles de course cochées « aussi dans le carnet »
     var fil = posts.filter(function (p) { return !p.courseSlug || p.fil; });
-    return { posts: posts, fil: fil, lettres: lettres, courses: courses, bySlug: bySlug, live: live, next: next };
+    return { posts: posts, fil: fil, messages: messages, lettres: lettres, courses: courses, bySlug: bySlug, live: live, next: next, presse: presse, kit: kit };
   }
 
   // Le contenu est lu directement sur GitHub : publier un post ne redéploie pas le site
@@ -153,7 +167,113 @@
     return { j: Math.floor(ms / 864e5), h: Math.floor(ms % 864e5 / 36e5), m: Math.floor(ms % 36e5 / 6e4) };
   }
 
-  function courseUrl(c) { return "/course?c=" + encodeURIComponent(c.slug); }
+  function courseUrl(c) { return "/courses/" + encodeURIComponent(c.slug) + "/"; }
+
+  /* ---------- Affichages partagés (carnet, fiches courses, accueil) ---------- */
+  var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+  function hm(d) { return d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0"); }
+  function timeAgo(d) {
+    if (!d) return "";
+    var s = (new Date() - d) / 1000;
+    if (s < 60) return "à l'instant";
+    if (s < 3600) return "il y a " + Math.floor(s / 60) + " min";
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    if (d >= today) return "aujourd'hui à " + hm(d);
+    if (d >= new Date(+today - 864e5)) return "hier à " + hm(d);
+    if (s < 6 * 864e5) return JOURS[d.getDay()] + " à " + hm(d);
+    return fmtDate(d, true);
+  }
+  function messagesHtml(list, opts) {
+    opts = opts || {};
+    return '<ul class="cb-msgs">' + list.map(function (m) {
+      return '<li class="cb-msg"><p>' + inline(m.texte) + '</p><span class="cb-msg-meta">' + esc(timeAgo(m.d)) +
+        (opts.course !== false && m.course ? ' · <a href="' + courseUrl({ slug: m.courseSlug }) + '">' + esc(m.course) + '</a>' : '') + '</span></li>';
+    }).join("") + '</ul>';
+  }
+  function galleryHtml(photos, alt) {
+    if (!photos.length) return "";
+    var n = photos.length, show = photos.slice(0, 4);
+    return '<div class="cb-gal n' + Math.min(n, 4) + '">' + show.map(function (u, i) {
+      var more = i === 3 && n > 4 ? '<span class="cb-more">+' + (n - 4) + '</span>' : '';
+      return '<button type="button" class="cb-ph" data-gal="' + esc(photos.join("|")) + '" data-i="' + i + '" aria-label="Agrandir la photo ' + (i + 1) + ' sur ' + n + '">' +
+        '<img src="' + esc(u) + '" alt="' + esc(alt || "Photo du bord") + '" loading="lazy">' + more + '</button>';
+    }).join("") + '</div>';
+  }
+  var MOIS_L = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function postHtml(p, opts) {
+    opts = opts || {};
+    var d = p.d;
+    var h = '<li class="post" id="post-' + slug((p.date || "") + "-" + (p.titre || "")) + '"><div class="when">';
+    if (d) h += '<span class="day">' + d.getDate() + '</span><span class="mon">' + MOIS_L[d.getMonth()] + " " + d.getFullYear() + (d.getHours() || d.getMinutes() ? " · " + hm(d) : "") + '</span>';
+    if (p.course && opts.tag !== false) h += p.courseSlug ? '<a class="tag" href="' + courseUrl({ slug: p.courseSlug }) + '">' + esc(p.course) + ' →</a>' : '<span class="tag">' + esc(p.course) + '</span>';
+    h += '</div><div class="body">';
+    if (p.titre) h += '<h3>' + esc(p.titre) + '</h3>';
+    if (p.texte) h += '<div class="txt">' + rich(p.texte) + '</div>';
+    h += galleryHtml(p.photos, p.titre);
+    if (p.video) h += videoHtml(p.video);
+    if (p.signe) h += '<p class="sig">Signé <b>' + esc(p.signe) + '</b></p>';
+    return h + '</div></li>';
+  }
+
+  // Revue de presse (accueil et page Presse) : un article « à la une » en grand, puis les autres
+  function pressHtml(list, max) {
+    if (!list.length) return "";
+    var une = list.filter(function (a) { return a.une; })[0] || list[0];
+    var rest = list.filter(function (a) { return a !== une; }).slice(0, max ? max - 1 : 999);
+    function when(a) { return a.d ? a.d.getDate() + " " + MOIS_L[a.d.getMonth()] + " " + a.d.getFullYear() : ""; }
+    function open(a, cls) { return a.lien ? '<a class="' + cls + '" href="' + esc(a.lien) + '" target="_blank" rel="noopener">' : '<div class="' + cls + '">'; }
+    function close(a) { return a.lien ? "</a>" : "</div>"; }
+    var h = open(une, "feature") + '<div class="meta"><span class="src">' + esc([une.media, when(une)].filter(Boolean).join(" · ")) + '</span><h3>' + esc(une.titre) + '</h3>' +
+      (une.note ? '<span class="date">' + esc(une.note) + '</span>' : '') + '</div>' + (une.lien ? '<span class="go">Lire l’article ↗</span>' : '') + close(une);
+    if (rest.length) h += '<div class="grid">' + rest.map(function (a) {
+      return open(a, "item") + '<span class="src">' + esc(a.media) + '</span><h3>' + esc(a.titre) + '</h3><span class="date">' +
+        esc([when(a), a.note].filter(Boolean).join(" · ")) + (a.lien ? " ↗" : "") + '</span>' + close(a);
+    }).join("") + '</div>';
+    return h;
+  }
+
+  // Agrandissement des photos (galerie)
+  function lightbox(list, i) {
+    var box = document.createElement("div");
+    box.className = "cb-lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Photo agrandie");
+    function show() {
+      box.innerHTML = '<img src="' + esc(list[i]) + '" alt="">' +
+        (list.length > 1 ? '<button type="button" class="cb-lb-p" aria-label="Photo précédente">‹</button><button type="button" class="cb-lb-n" aria-label="Photo suivante">›</button><span class="cb-lb-c">' + (i + 1) + ' / ' + list.length + '</span>' : '') +
+        '<button type="button" class="cb-lb-x" aria-label="Fermer">×</button>';
+    }
+    function close() { box.remove(); document.removeEventListener("keydown", key); }
+    function go(k) { i = (i + k + list.length) % list.length; show(); }
+    function key(e) { if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }
+    box.addEventListener("click", function (e) {
+      if (e.target.closest(".cb-lb-p")) return go(-1);
+      if (e.target.closest(".cb-lb-n")) return go(1);
+      if (e.target.tagName !== "IMG") close();
+    });
+    document.addEventListener("keydown", key);
+    show(); document.body.appendChild(box);
+    box.querySelector(".cb-lb-x").focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".cb-ph");
+    if (b) lightbox(b.getAttribute("data-gal").split("|"), +b.getAttribute("data-i"));
+  });
+  (function css() {
+    var st = document.createElement("style");
+    st.textContent = ".cb-gal{display:grid;gap:8px;margin-top:6px;border-radius:6px;overflow:hidden}.cb-gal.n1{grid-template-columns:1fr}.cb-gal.n2{grid-template-columns:1fr 1fr}" +
+      ".cb-gal.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.cb-gal.n3 .cb-ph:first-child{grid-row:span 2}.cb-gal.n4{grid-template-columns:1fr 1fr}" +
+      ".cb-ph{position:relative;display:block;padding:0;border:0;background:#0E2442;cursor:zoom-in;overflow:hidden;border-radius:4px;min-height:0}" +
+      ".cb-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.cb-gal.n1 .cb-ph img{height:auto;max-height:640px}" +
+      ".cb-gal.n2 .cb-ph,.cb-gal.n4 .cb-ph{aspect-ratio:4/3}.cb-gal.n3 .cb-ph{aspect-ratio:4/3}.cb-gal.n3 .cb-ph:first-child{aspect-ratio:auto}" +
+      ".cb-ph:hover img{transform:scale(1.03)}.cb-more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,22,36,.6);color:#F2F4F3;font:600 34px Fraunces,Georgia,serif}" +
+      ".cb-lb{position:fixed;inset:0;z-index:100;background:rgba(5,12,20,.95);display:grid;place-items:center;padding:24px}.cb-lb img{max-width:100%;max-height:88vh;border-radius:4px}" +
+      ".cb-lb button{position:absolute;border:0;background:rgba(242,244,243,.14);color:#F2F4F3;font:400 34px/1 Arial,sans-serif;width:54px;height:54px;border-radius:50%;cursor:pointer}" +
+      ".cb-lb button:hover{background:rgba(242,244,243,.3)}.cb-lb-x{top:16px;right:16px}.cb-lb-p{left:16px;top:50%}.cb-lb-n{right:16px;top:50%}" +
+      ".cb-lb-c{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#C9D4DE;font:600 14px 'Public Sans',Arial,sans-serif}" +
+      ".cb-msgs{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cb-msg{justify-self:start;max-width:min(560px,100%);background:#F2F4F3;color:#0E2442;border-radius:20px 20px 20px 6px;padding:14px 18px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}" +
+      ".cb-msg p{margin:0;font-size:19px;line-height:1.4}.cb-msg-meta{display:block;margin-top:6px;font-size:13px;color:#3E4A56}.cb-msg-meta a{color:#1F4E9C;font-weight:600}" +
+      ".cb-msg:first-child{background:#4FB7A1}.cb-msg:first-child .cb-msg-meta{color:#0E2442}";
+    (document.head || document.documentElement).appendChild(st);
+  })();
 
   // Bandeau rouge « EN DIRECT » affiché sur toutes les pages pendant une course
   function banner(d) {
@@ -180,7 +300,7 @@
   window.Carnet = {
     load: load, withCache: withCache, esc: esc, rich: rich, excerpt: excerpt,
     fmtDate: fmtDate, videoHtml: videoHtml, countdown: countdown, slug: slug,
-    banner: banner, courseUrl: courseUrl
+    banner: banner, courseUrl: courseUrl, timeAgo: timeAgo, messagesHtml: messagesHtml, postHtml: postHtml, galleryHtml: galleryHtml, imgUrl: imgUrl, pressHtml: pressHtml
   };
   // Sur les pages qui n'utilisent pas le carnet (ex. l'atelier), on affiche quand même le bandeau
   if (document.currentScript && document.currentScript.hasAttribute("data-bandeau")) {

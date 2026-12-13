@@ -178,7 +178,7 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
   // État du site
   function loadStatus() {
     var st = document.getElementById("status");
-    fetch("https://raw.githubusercontent.com/tgoronsailing/site-tom-goron/main/carnet-data.json?v=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch("https://api.github.com/repos/tgoronsailing/site-tom-goron/commits/main", { headers: { Accept: "application/vnd.github.sha" } }).then(function (r) { return r.text(); }).then(function (sha) { return fetch("https://raw.githubusercontent.com/tgoronsailing/site-tom-goron/" + sha.trim() + "/carnet-data.json"); }).then(function (r) { return r.json(); }).then(function (d) {
       var parts = [], cs = d.courses || [];
       var live = cs.filter(function (c) { return /cours/i.test(c.statut || ""); })[0];
       var next = cs.filter(function (c) { return /venir/i.test(c.statut || ""); }).sort(function (a, b) { return String(a.depart).localeCompare(String(b.depart)); })[0];

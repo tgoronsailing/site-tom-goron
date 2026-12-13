@@ -151,10 +151,29 @@
   function getJSON(u) {
     return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  // On demande d'abord à GitHub le numéro de la dernière version (1 petite requête, gardée 1 minute),
+  // puis on lit cette version précise : toujours à jour, sans attendre le cache de GitHub.
+  var REPO = "tgoronsailing/site-tom-goron";
+  function latestSha() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem("cb-sha") || "null");
+      if (c && Date.now() - c.t < 60000) return Promise.resolve(c.sha);
+    } catch (e) {}
+    return fetch("https://api.github.com/repos/" + REPO + "/commits/main", { headers: { Accept: "application/vnd.github.sha" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (sha) {
+        sha = sha.trim(); if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("sha");
+        try { sessionStorage.setItem("cb-sha", JSON.stringify({ sha: sha, t: Date.now() })); } catch (e) {}
+        return sha;
+      });
+  }
   function load() {
     if (window.CARNET_MOCK) return Promise.resolve(shape(window.CARNET_MOCK));
-    var v = Math.floor(Date.now() / 60000);
-    return getJSON(RAW + "carnet-data.json?v=" + v).catch(function () { return getJSON("/carnet-data.json"); }).then(shape);
+    return latestSha()
+      .then(function (sha) { return getJSON("https://raw.githubusercontent.com/" + REPO + "/" + sha + "/carnet-data.json"); })
+      .catch(function () { return getJSON(RAW + "carnet-data.json?v=" + Math.floor(Date.now() / 60000)); })
+      .catch(function () { return getJSON("/carnet-data.json"); })
+      .then(shape);
   }
 
   function withCache(render, onError) {

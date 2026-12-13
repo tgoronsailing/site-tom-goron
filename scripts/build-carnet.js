@@ -27,8 +27,10 @@ const lettres = readDir("content/lettres")
   .filter((l) => l.publier !== false && (l.titre || l.texte))
   .sort((a, b) => String(b.mois || "").localeCompare(String(a.mois || "")));
 
-const course = readFile("content/course.json");
+const courses = readDir("content/courses")
+  .map((c) => Object.assign({ slug: c._file.replace(/\.json$/, "") }, c))
+  .sort((a, b) => String(b.depart || "").localeCompare(String(a.depart || "")));
 
-const out = { genere: new Date().toISOString(), posts, lettres, course };
+const out = { genere: new Date().toISOString(), posts, lettres, courses };
 fs.writeFileSync(path.join(root, "carnet-data.json"), JSON.stringify(out));
-console.log(`carnet-data.json : ${posts.length} posts, ${lettres.length} lettres`);
+console.log(`carnet-data.json : ${posts.length} nouvelles, ${lettres.length} lettres, ${courses.length} courses`);

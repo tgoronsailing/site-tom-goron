@@ -21,9 +21,9 @@ slug:
 
 collections:
   - name: posts
-    label: "Posts du carnet"
-    label_singular: "post"
-    description: "Les nouvelles du bord. Pendant les courses : un post par jour ou à chaque temps fort. Le site se met à jour 2 à 5 minutes après « Publier »."
+    label: "Nouvelles du bord"
+    label_singular: "nouvelle"
+    description: "Les nouvelles courtes, publiées sur le moment (3 à 10 lignes + une photo). Pendant une course, choisis la course concernée : la nouvelle apparaît dans le carnet ET sur la fiche de la course. En ligne 2 à 5 minutes après « Publier »."
     folder: content/posts
     create: true
     extension: json
@@ -46,15 +46,24 @@ collections:
         editor_components: []
         hint: "Écris comme dans un mail. Entrée = nouveau paragraphe."
       - { label: "Photo", name: photo, widget: image, required: false, choose_url: false, hint: "Depuis ton téléphone ou ton ordi. Une seule photo, la plus belle !" }
-      - { label: "Vidéo (lien YouTube ou Instagram)", name: video, widget: string, required: false, hint: "Colle le lien d'une vidéo YouTube ou d'un post Instagram : elle s'affichera dans le post." }
-      - { label: "Course", name: course, widget: string, required: false, hint: "Ex. : Solitaire du Figaro. Sert à regrouper les posts d'une même course. Laisse vide hors course." }
+      - { label: "Vidéo (lien YouTube ou Instagram)", name: video, widget: string, required: false, hint: "Colle le lien d'une vidéo YouTube ou d'un post Instagram : elle s'affichera dans la nouvelle." }
+      - label: "Course"
+        name: course
+        widget: relation
+        collection: courses
+        search_fields: [nom]
+        value_field: "{{slug}}"
+        display_fields: [nom]
+        required: false
+        hint: "Laisse vide pour une nouvelle « classique » (partenaire, chantier, entraînement…). Si la course n'existe pas encore, crée d'abord sa fiche dans « Mes courses »."
+      - { label: "Afficher aussi dans les nouvelles du carnet", name: fil, widget: boolean, default: true, hint: "Seulement si tu as choisi une course. Coché : la nouvelle apparaît sur la fiche de la course ET dans le carnet (départ, classement final, victoire d'étape…). Décoché : uniquement sur la fiche de la course (suivi détaillé : passage d'une bouée, point du matin…)." }
       - { label: "Signé", name: signe, widget: select, options: ["Tom", "L'équipe à terre"], default: "Tom" }
-      - { label: "Publié sur le site", name: publier, widget: boolean, default: true, hint: "Décoche pour retirer le post du site sans le supprimer." }
+      - { label: "Publiée sur le site", name: publier, widget: boolean, default: true, hint: "Décoche pour retirer la nouvelle du site sans la supprimer." }
 
   - name: lettres
     label: "Lettres du mois"
     label_singular: "lettre"
-    description: "Une lettre par mois pour faire le point. Elle s'affiche en grand sur la page Carnet de bord (aucun mail n'est envoyé)."
+    description: "Le récap du mois, plus long et plus posé : résultats, coulisses, ce qui arrive. Une par mois. Elle s'affiche en grand sur la page Carnet de bord (aucun mail n'est envoyé)."
     folder: content/lettres
     create: true
     extension: json
@@ -82,19 +91,33 @@ collections:
         field: { label: "Photo", name: photo, widget: image, choose_url: false }
       - { label: "Publiée sur le site", name: publier, widget: boolean, default: true }
 
-  - name: reglages
-    label: "Course en cours"
-    description: "À mettre à jour avant chaque course."
-    editor:
-      preview: false
-    files:
-      - name: course
-        label: "Course en cours / prochaine course"
-        file: content/course.json
-        fields:
-          - { label: "En course maintenant", name: en_course, widget: boolean, default: false, hint: "Coche le jour du départ : bandeau « En direct » + carte en haut du site. Décoche à l'arrivée." }
-          - { label: "Nom de la course", name: nom, widget: string, required: false, hint: "Ex. : Solitaire du Figaro Paprec. Laisse vide pour ne rien afficher." }
-          - { label: "Étape ou précision", name: etape, widget: string, required: false, hint: "Ex. : Étape 2 · Morlaix → Gijón" }
-          - { label: "Départ (date et heure)", name: depart, widget: datetime, required: false, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm", picker_utc: false, hint: "Avant le départ, le site affiche un compte à rebours." }
-          - { label: "Lien du tracker / de la carto", name: tracker, widget: string, required: false }
-          - { label: "Afficher la carte dans la page", name: carte, widget: boolean, default: true, hint: "Si la carte reste noire sur le site, décoche : seul le bouton « Suivre en direct » restera." }
+  - name: courses
+    label: "Mes courses"
+    label_singular: "course"
+    description: "Une fiche par course, gardée pour toujours sur le site (carto, résultat, toutes les nouvelles de la course). Avant le départ : crée la fiche avec le statut « À venir » (compte à rebours). Le jour J : « En course » (bandeau rouge EN DIRECT sur tout le site). À l'arrivée : « Terminée » + ton résultat."
+    folder: content/courses
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    identifier_field: nom
+    summary: "{{nom}} · {{statut}}"
+    sortable_fields: [depart, nom]
+    fields:
+      - { label: "Nom de la course (avec l'année)", name: nom, widget: string, hint: "Ex. : Solitaire du Figaro 2027. Le nom sert aussi d'adresse de la fiche : ne le change plus après la création." }
+      - { label: "Statut", name: statut, widget: select, options: ["À venir", "En course", "Terminée"], default: "À venir" }
+      - { label: "Départ (date et heure)", name: depart, widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm", picker_utc: false, hint: "Sert au compte à rebours et au classement des fiches." }
+      - { label: "Étape en cours ou précision", name: etape, widget: string, required: false, hint: "Ex. : Étape 2 · Morlaix → Gijón. Pour une course en étapes, mets-la à jour au fil de la course." }
+      - { label: "Lien du tracker / de la carto", name: tracker, widget: string, required: false, hint: "Le lien de la carto officielle de la course." }
+      - { label: "Afficher la carte dans la page", name: carte, widget: boolean, default: true, hint: "Si la carte reste noire sur le site, décoche : un bouton « Suivre en direct » s'affichera à la place." }
+      - { label: "Résultat", name: resultat, widget: string, required: false, hint: "Ex. : 3e, ou 3e sur 34. À remplir à l'arrivée." }
+      - { label: "Photo de la course", name: photo, widget: image, required: false, choose_url: false }
+      - { label: "Capture de la trace finale", name: trace, widget: image, required: false, choose_url: false, hint: "À l'arrivée, fais une capture d'écran de la carto avec ta trace : elle restera visible même si le tracker disparaît un jour." }
+      - label: "Résumé"
+        name: resume
+        widget: markdown
+        modes: [rich_text]
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+        required: false
+        hint: "Quelques lignes : le parcours, l'enjeu, puis le bilan à l'arrivée."

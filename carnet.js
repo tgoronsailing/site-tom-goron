@@ -95,7 +95,7 @@
     var posts = (raw.posts || []).filter(function (p) { return p.publier !== false; }).map(function (p, i) {
       return {
         titre: p.titre || "", texte: p.texte || "", date: p.date || "", d: parseDate(p.date), i: i,
-        photo: imgUrl(p.photo), video: p.video || "", course: (p.course || "").trim(), signe: p.signe || ""
+        photo: imgUrl(p.photo), video: p.video || "", course: (p.course || "").trim(), signe: p.signe || "", fil: p.fil !== false
       };
     }).sort(function (a, b) { return (b.d ? +b.d : 0) - (a.d ? +a.d : 0) || a.i - b.i; });
     var lettres = (raw.lettres || []).filter(function (l) { return l.publier !== false; }).map(function (l) {
@@ -105,12 +105,30 @@
         mois: moisLabel(l.mois), titre: l.titre || "", chapo: l.chapo || "", texte: l.texte || "", une: imgUrl(l.une), photos: photos
       };
     }).sort(function (a, b) { return b.cle.localeCompare(a.cle); });
-    var c = raw.course || {};
-    var course = {
-      live: !!c.en_course, nom: (c.nom || "").trim(), etape: c.etape || "", depart: parseDate(c.depart),
-      tracker: /^https?:\/\//.test(c.tracker || "") ? c.tracker : "", carte: c.carte !== false
-    };
-    return { posts: posts, lettres: lettres, course: course };
+    var courses = (raw.courses || []).map(function (c) {
+      var st = norm(c.statut);
+      return {
+        slug: c.slug || slug(c.nom), nom: (c.nom || "").trim(), etape: c.etape || "", depart: parseDate(c.depart),
+        statut: /cours/.test(st) ? "live" : /termin/.test(st) ? "fini" : "avenir",
+        tracker: /^https?:\/\//.test(c.tracker || "") ? c.tracker : "", carte: c.carte !== false,
+        resultat: (c.resultat || "").trim(), photo: imgUrl(c.photo), trace: imgUrl(c.trace), resume: c.resume || ""
+      };
+    }).filter(function (c) { return c.nom; })
+      .sort(function (a, b) { return (b.depart ? +b.depart : 0) - (a.depart ? +a.depart : 0); });
+    var bySlug = {};
+    courses.forEach(function (c) { c.nb = 0; bySlug[c.slug] = c; });
+    posts.forEach(function (p) {
+      var c = bySlug[p.course];
+      p.courseSlug = c ? c.slug : "";
+      p.course = c ? c.nom : (p.course && !/^[a-z0-9-]+$/.test(p.course) ? p.course : "");
+      if (c) c.nb++;
+    });
+    var live = courses.filter(function (c) { return c.statut === "live"; })[0] || null;
+    var next = courses.filter(function (c) { return c.statut === "avenir" && c.depart && c.depart > new Date(); })
+      .sort(function (a, b) { return a.depart - b.depart; })[0] || null;
+    // « fil » = les nouvelles du carnet : toutes celles sans course, + celles de course cochées « aussi dans le carnet »
+    var fil = posts.filter(function (p) { return !p.courseSlug || p.fil; });
+    return { posts: posts, fil: fil, lettres: lettres, courses: courses, bySlug: bySlug, live: live, next: next };
   }
 
   // Le contenu est lu directement sur GitHub : publier un post ne redéploie pas le site
@@ -135,8 +153,37 @@
     return { j: Math.floor(ms / 864e5), h: Math.floor(ms % 864e5 / 36e5), m: Math.floor(ms % 36e5 / 6e4) };
   }
 
+  function courseUrl(c) { return "/course?c=" + encodeURIComponent(c.slug); }
+
+  // Bandeau rouge « EN DIRECT » affiché sur toutes les pages pendant une course
+  function banner(d) {
+    var old = document.getElementById("cb-live-bar");
+    if (!d.live || /\/course/.test(location.pathname)) { if (old) old.remove(); return; }
+    try { if (sessionStorage.getItem("cb-bar-ferme") === d.live.slug) return; } catch (e) {}
+    if (!document.getElementById("cb-live-css")) {
+      var st = document.createElement("style"); st.id = "cb-live-css";
+      st.textContent = "#cb-live-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);background:#FF6B4A;color:#0A1624;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:700 14px/1.2 'Public Sans',Arial,sans-serif}" +
+        "#cb-live-bar a{display:flex;align-items:center;gap:10px;padding:13px 6px 13px 20px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+        "#cb-live-bar a b{letter-spacing:.14em}#cb-live-bar a span{overflow:hidden;text-overflow:ellipsis}" +
+        "#cb-live-bar a i{width:9px;height:9px;border-radius:50%;background:#0A1624;flex:none;animation:cbp 1.6s infinite}" +
+        "@keyframes cbp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){#cb-live-bar a i{animation:none}}" +
+        "#cb-live-bar button{border:0;background:transparent;color:inherit;font:inherit;font-size:18px;padding:8px 16px 8px 8px;cursor:pointer}";
+      document.head.appendChild(st);
+    }
+    var bar = old || document.createElement("div");
+    bar.id = "cb-live-bar"; bar.setAttribute("role", "status");
+    bar.innerHTML = '<a href="' + courseUrl(d.live) + '"><i></i><b>EN DIRECT</b><span>' + esc(d.live.nom) + ' · suivre la course →</span></a><button type="button" aria-label="Masquer">×</button>';
+    bar.querySelector("button").onclick = function () { bar.remove(); try { sessionStorage.setItem("cb-bar-ferme", d.live.slug); } catch (e) {} };
+    if (!old) document.body.appendChild(bar);
+  }
+
   window.Carnet = {
     load: load, withCache: withCache, esc: esc, rich: rich, excerpt: excerpt,
-    fmtDate: fmtDate, videoHtml: videoHtml, countdown: countdown, slug: slug
+    fmtDate: fmtDate, videoHtml: videoHtml, countdown: countdown, slug: slug,
+    banner: banner, courseUrl: courseUrl
   };
+  // Sur les pages qui n'utilisent pas le carnet (ex. l'atelier), on affiche quand même le bandeau
+  if (document.currentScript && document.currentScript.hasAttribute("data-bandeau")) {
+    document.addEventListener("DOMContentLoaded", function () { load().then(banner).catch(function () {}); });
+  }
 })();

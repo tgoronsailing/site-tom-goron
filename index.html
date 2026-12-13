@@ -282,6 +282,7 @@ footer .wrap { align-items: center; }
 .hero-ctas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .hero-partner { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(242,244,243,.55); background: rgba(10,22,36,.35); backdrop-filter: blur(6px); transition: background .2s, color .2s; }
 .hero-partner:hover { background: var(--foam); color: var(--navy); }
+.hero-follow { background: var(--sea); color: var(--navy); border-color: var(--sea); }
 .teaser { margin-top: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px 48px; align-items: center; background: var(--navy); color: var(--foam); border-radius: 6px; overflow: hidden; }
 .teaser-text { padding: 32px 40px 32px 0; display: grid; gap: 14px; justify-items: start; }
 .teaser-text .kicker { color: var(--sea); }
@@ -342,9 +343,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .live-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF6B4A; }
 @media (prefers-reduced-motion: no-preference) { .live-pill::before { animation: lp 1.8s infinite; } @keyframes lp { 0% { box-shadow: 0 0 0 0 rgba(255,107,74,.6); } 70% { box-shadow: 0 0 0 9px rgba(255,107,74,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,74,0); } } }
 .nav .right { display: flex; align-items: center; gap: 12px; }
-.brand, .nav ul a, .nav .cta, .live-pill { white-space: nowrap; }
+.brand, .nav ul a, .nav .cta, .follow-btn { white-space: nowrap; }
+.follow-btn { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 18px; border-radius: 999px; background: var(--sea); color: var(--navy); border: 1px solid var(--sea); transition: background .2s; }
+.follow-btn:hover { background: var(--foam); border-color: var(--foam); }
+.follow-btn.live { background: #FF6B4A; border-color: #FF6B4A; color: var(--night); }
+.follow-btn.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--night); }
+@media (prefers-reduced-motion: no-preference) { .follow-btn.live::before { animation: fbp 1.6s infinite; } @keyframes fbp { 50% { opacity: .25; } } }
+.nav .cta .s { display: none; }
+@media (max-width: 560px) { .nav .cta .l { display: none; } .nav .cta .s { display: inline; } .follow-btn, .nav .cta { padding: 9px 13px; font-size: 12px; letter-spacing: .08em; } .nav .right { gap: 8px; } .brand { font-size: 19px; } }
 @media (max-width: 1180px) { .nav ul { gap: 18px; } .nav ul a { letter-spacing: .12em; } }
-@media (max-width: 520px) { .live-pill { font-size: 11px; padding: 8px 11px; } .nav .cta { padding: 9px 13px; font-size: 12px; } }
 .home-carnet { background: var(--night); padding-block: clamp(80px, 11vw, 150px); }
 .hc-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 60px); }
 .hc-head .chap-head { margin: 0; }
@@ -383,12 +390,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <li><a href="#parcours">Parcours</a></li>
       <li><a href="#saison">Saison 2026</a></li>
       <li><a href="#cap">Cap 2032</a></li>
-      <li><a href="carnet.html">Carnet</a></li>
       <li><a href="#presse">Presse</a></li>
       <li><a href="#partenaires">Partenaires</a></li>
       <li><a href="atelier.html">Atelier</a></li>
     </ul>
-    <div class="right"><a class="live-pill" id="live-pill" href="carnet.html#course" hidden>En course</a><a class="cta" href="#contact">Me contacter</a></div>
+    <div class="right"><a class="follow-btn" id="follow-btn" href="/carnet">Suivre Tom</a><a class="cta" href="#contact"><span class="l">Me contacter</span><span class="s">Contact</span></a></div>
   </div>
 </header>
 
@@ -400,6 +406,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="bottom">
       <p class="lead">Gagner la Solitaire du Figaro. Puis prendre le départ du Vendée Globe 2032.</p>
       <div class="hero-ctas">
+        <a class="hero-partner hero-follow" href="/carnet">Suivre mes aventures <span aria-hidden="true">→</span></a>
         <a class="hero-partner" href="atelier.html">Votre marque sur mon bateau <span aria-hidden="true">→</span></a>
         <a class="scroll" href="#manifeste"><span></span>Embarquer</a>
       </div>
@@ -495,10 +502,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <p class="kicker">Carnet de bord</p>
           <h2>Les nouvelles du bord</h2>
         </div>
-        <a class="hc-all" href="carnet.html">Tout le carnet →</a>
+        <a class="hc-all" href="/carnet">Tout le carnet →</a>
       </div>
       <div class="hc-grid" id="hc-grid"></div>
-      <a class="hc-letter" id="hc-letter" href="carnet.html#lettres">
+      <a class="hc-letter" id="hc-letter" href="/carnet#lettres">
         <span class="kicker">La lettre du mois</span>
         <span><b>Courses, entraînements, coulisses : chaque mois, je fais le point.</b></span>
         <span class="go">Lire la lettre →</span>
@@ -716,22 +723,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   var C = window.Carnet; if (!C) return;
   var esc = C.esc;
   C.withCache(function (d) {
-    var c = d.course, pill = document.getElementById("live-pill");
-    if (pill) {
-      pill.hidden = !(c.live && c.nom);
-      if (c.live && c.nom) { pill.textContent = "En direct"; pill.title = "En course : " + c.nom + " – suivre en direct"; }
-    }
+    var fb = document.getElementById("follow-btn");
+    if (fb && d.live) { fb.classList.add("live"); fb.textContent = "En direct"; fb.href = C.courseUrl(d.live); fb.title = d.live.nom + " : suivre la course"; }
+    C.banner(d);
     var grid = document.getElementById("hc-grid");
-    grid.innerHTML = d.posts.slice(0, 3).map(function (p) {
+    grid.innerHTML = d.fil.slice(0, 3).map(function (p) {
       var id = "post-" + C.slug((p.date || "") + "-" + (p.titre || ""));
-      return '<a class="hc-card' + (p.photo ? '' : ' noph') + '" href="carnet.html#' + id + '">' +
+      return '<a class="hc-card' + (p.photo ? '' : ' noph') + '" href="/carnet#' + id + '">' +
         (p.photo ? '<span class="ph"><img src="' + esc(p.photo) + '" alt="" loading="lazy"></span>' : '') +
         '<span class="tx"><span class="dt">' + esc(C.fmtDate(p.d)) + (p.course ? ' · ' + esc(p.course) : '') + '</span>' +
         '<h3>' + esc(p.titre || '') + '</h3><p>' + esc(C.excerpt(p.texte, p.photo ? 120 : 220)) + '</p></span></a>';
     }).join("");
     var l = d.lettres[0], box = document.getElementById("hc-letter");
     if (l) {
-      box.href = "carnet.html#" + l.id;
+      box.href = "/carnet#" + l.id;
       box.innerHTML = '<span><span class="kicker">La lettre du mois</span><span class="m" style="display:block">' + esc(l.mois) + '</span></span>' +
         '<span><b>' + esc(l.titre) + '</b>' + (l.chapo ? '<span class="c">' + esc(C.excerpt(l.chapo, 180)) + '</span>' : '') + '</span>' +
         '<span class="go">Lire la lettre →</span>';

@@ -47,7 +47,14 @@ p { margin: 0; }
 .nav ul a:hover, .nav ul a[aria-current] { opacity: 1; color: var(--sea); }
 .nav .cta { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 18px; border: 1px solid var(--foam); border-radius: 999px; }
 .nav .cta:hover { background: var(--foam); color: var(--navy); }
-.brand, .nav ul a, .nav .cta { white-space: nowrap; }
+.brand, .nav ul a, .nav .cta, .follow-btn { white-space: nowrap; }
+.nav .right { display: flex; align-items: center; gap: 12px; }
+.follow-btn { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 18px; border-radius: 999px; background: var(--sea); color: var(--navy); border: 1px solid var(--sea); }
+.follow-btn:hover { background: var(--foam); border-color: var(--foam); }
+.follow-btn.live { background: var(--live); border-color: var(--live); color: var(--night); }
+.follow-btn.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--night); }
+.nav .cta .s { display: none; }
+@media (max-width: 560px) { .nav .cta .l { display: none; } .nav .cta .s { display: inline; } .follow-btn, .nav .cta { padding: 9px 13px; font-size: 12px; letter-spacing: .08em; } .nav .right { gap: 8px; } .brand { font-size: 19px; } }
 @media (max-width: 1180px) { .nav ul { gap: 18px; } .nav ul a { letter-spacing: .12em; } }
 @media (max-width: 1100px) { .nav ul { display: none; } }
 
@@ -159,6 +166,26 @@ p { margin: 0; }
 .letters .state a { color: var(--blue); }
 @media (max-width: 760px) { .archive a { grid-template-columns: 1fr; } .archive .go { display: none; } }
 
+/* Mes courses */
+.races { padding-block: clamp(72px, 10vw, 130px); background: var(--navy); }
+.rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.rcard { display: grid; grid-template-rows: auto 1fr; background: var(--night); border-radius: 6px; overflow: hidden; text-decoration: none; border: 1px solid rgba(242,244,243,.1); transition: transform .3s, border-color .3s; }
+.rcard:hover { transform: translateY(-4px); border-color: var(--sea); }
+.rcard .ph { aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, #1F4E9C, #0A1624); position: relative; }
+.rcard .ph img { width: 100%; height: 100%; object-fit: cover; }
+.rcard .badge { position: absolute; left: 14px; top: 14px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: rgba(10,22,36,.75); color: var(--foam); backdrop-filter: blur(4px); }
+.rcard .badge.live { background: var(--live); color: var(--night); }
+.rcard .badge.avenir { background: var(--sea); color: var(--navy); }
+.rcard .tx { padding: 22px 22px 26px; display: grid; gap: 8px; align-content: start; }
+.rcard h3 { font-size: 27px; line-height: 1.12; }
+.rcard .res { font-family: var(--display); font-size: 40px; font-weight: 600; color: var(--sea); line-height: 1; }
+.rcard .res sup { font-size: .45em; }
+.rcard .meta { color: #9FB3C6; font-size: 15px; }
+@media (max-width: 960px) { .rgrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .rgrid { grid-template-columns: 1fr; } }
+a.tag { text-decoration: none; }
+a.tag:hover { background: var(--sea); color: var(--navy); }
+
 /* Suivre au quotidien */
 .follow { position: relative; overflow: hidden; background: var(--navy); }
 .follow > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
@@ -186,11 +213,10 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <li><a href="/#parcours">Parcours</a></li>
       <li><a href="/#saison">Saison 2026</a></li>
       <li><a href="/#cap">Cap 2032</a></li>
-      <li><a href="carnet.html" aria-current="page">Carnet de bord</a></li>
       <li><a href="/#partenaires">Partenaires</a></li>
-      <li><a href="atelier.html">Atelier</a></li>
+      <li><a href="/atelier">Atelier</a></li>
     </ul>
-    <a class="cta" href="/#contact">Me contacter</a>
+    <div class="right"><a class="follow-btn" id="follow-btn" href="/carnet" aria-current="page">Suivre Tom</a><a class="cta" href="/#contact"><span class="l">Me contacter</span><span class="s">Contact</span></a></div>
   </div>
 </header>
 
@@ -203,6 +229,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     <nav class="jump" aria-label="Dans cette page">
       <a href="#fil">Les nouvelles</a>
       <a href="#lettres">La lettre du mois</a>
+      <a href="#courses" id="jump-courses" hidden>Mes courses</a>
     </nav>
   </div>
 </section>
@@ -220,6 +247,16 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <div class="filters" id="filters" hidden role="group" aria-label="Filtrer par course"></div>
       <ol class="posts" id="posts"><li class="skel"></li><li class="skel"></li></ol>
       <button class="btn ghost more" id="more" hidden>Voir les nouvelles précédentes</button>
+    </div>
+  </section>
+
+  <section class="races" id="courses" hidden>
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="kicker">Mes courses</p>
+        <h2>Toutes les courses, étape par étape</h2>
+      </div>
+      <div class="rgrid" id="rgrid"></div>
     </div>
   </section>
 
@@ -245,7 +282,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <div class="row">
         <a class="btn" href="https://www.instagram.com/tomgoron/" target="_blank" rel="noopener">Instagram @tomgoron</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/tom-goron-999599255" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="atelier.html">Votre marque sur mon bateau →</a>
+        <a class="btn ghost" href="/atelier">Votre marque sur mon bateau →</a>
       </div>
     </div>
   </section>
@@ -267,25 +304,24 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   var PAGE = 6, shown = PAGE, filter = "", data = null, timer = null;
 
   /* ---------- Course ---------- */
-  function renderRace(c) {
+  function renderRace(d) {
     var el = document.getElementById("course");
     clearInterval(timer);
-    var cd = c.depart ? C.countdown(c.depart) : null;
-    if (!c.nom || (!c.live && !cd)) { el.hidden = true; el.innerHTML = ""; return; }
+    var c = d.live || d.next;
+    if (!c) { el.hidden = true; el.innerHTML = ""; return; }
+    var live = c === d.live, url = C.courseUrl(c);
+    var cd = !live && c.depart ? C.countdown(c.depart) : null;
     var html = '<div class="wrap"><div class="race-head"><div>';
-    if (c.live) {
-      html += '<p class="kicker live-dot">En course · suivi en direct</p>';
-    } else {
-      html += '<p class="kicker">Prochaine course</p>';
-    }
+    html += live ? '<p class="kicker live-dot">En course · suivi en direct</p>' : '<p class="kicker">Prochaine course</p>';
     html += '<h2>' + esc(c.nom) + '</h2>';
     var sub = [c.etape, c.depart ? "Départ le " + C.fmtDate(c.depart, true) : ""].filter(Boolean).join(" · ");
     if (sub) html += '<p class="race-sub">' + esc(sub) + '</p>';
-    html += '</div>';
-    if (c.tracker) html += '<a class="btn" href="' + esc(c.tracker) + '" target="_blank" rel="noopener">' + (c.live ? "Suivre en direct" : "Voir la carto") + ' ↗</a>';
-    html += '</div>';
+    html += '</div><div class="row" style="display:flex;gap:12px;flex-wrap:wrap">';
+    html += '<a class="btn" href="' + url + '">' + (live ? "Carte et nouvelles de la course →" : "Voir la fiche de la course →") + '</a>';
+    if (c.tracker && live) html += '<a class="btn ghost" href="' + esc(c.tracker) + '" target="_blank" rel="noopener">Carto officielle ↗</a>';
+    html += '</div></div>';
     if (cd) html += '<div class="count" id="count" aria-label="Compte à rebours avant le départ"></div>';
-    if (c.live && c.tracker && c.carte) html += '<div class="map"><iframe src="' + esc(c.tracker) + '" title="Carte de la course en direct" loading="lazy" allowfullscreen></iframe></div>';
+    if (live && c.tracker && c.carte) html += '<div class="map"><iframe src="' + esc(c.tracker) + '" title="Carte de la course en direct" loading="lazy" allowfullscreen></iframe></div>';
     html += '</div>';
     el.innerHTML = html; el.hidden = false;
     if (cd) {
@@ -297,6 +333,23 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       };
       tick(); timer = setInterval(tick, 30000);
     }
+  }
+
+  /* ---------- Mes courses ---------- */
+  function resHtml(r) {
+    var m = String(r || "").match(/^(\d+)\s*(e|er|ère|eme|ème)?\b(.*)$/i);
+    return m ? '<span class="res">' + m[1] + '<sup>' + (m[1] === "1" ? "er" : "e") + '</sup></span>' + (m[3].trim() ? '<span class="meta">' + esc(m[3].trim()) + '</span>' : '') : '<span class="meta">' + esc(r) + '</span>';
+  }
+  function renderCourses(d) {
+    var sec = document.getElementById("courses");
+    document.getElementById("jump-courses").hidden = sec.hidden = !d.courses.length;
+    document.getElementById("rgrid").innerHTML = d.courses.map(function (c) {
+      var badge = c.statut === "live" ? '<span class="badge live">● En direct</span>' : c.statut === "avenir" ? '<span class="badge avenir">À venir</span>' : '<span class="badge">Terminée</span>';
+      var img = c.photo || c.trace;
+      return '<a class="rcard" href="' + C.courseUrl(c) + '"><span class="ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + badge + '</span>' +
+        '<span class="tx"><h3>' + esc(c.nom) + '</h3>' + (c.statut === "fini" && c.resultat ? resHtml(c.resultat) : '') +
+        '<span class="meta">' + (c.depart ? "Départ le " + C.fmtDate(c.depart) : "") + (c.nb ? " · " + c.nb + " nouvelle" + (c.nb > 1 ? "s" : "") : "") + '</span></span></a>';
+    }).join("");
   }
 
   /* ---------- Fil ---------- */
@@ -313,7 +366,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     var d = p.d;
     var h = '<li class="post" id="post-' + C.slug((p.date || "") + "-" + (p.titre || "")) + '"><div class="when">';
     if (d) h += '<span class="day">' + d.getDate() + '</span><span class="mon">' + MOIS_LONG[d.getMonth()] + " " + d.getFullYear() + (d.getHours() || d.getMinutes() ? " · " + d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0") : "") + '</span>';
-    if (p.course) h += '<span class="tag">' + esc(p.course) + '</span>';
+    if (p.course) h += p.courseSlug ? '<a class="tag" href="' + C.courseUrl({ slug: p.courseSlug }) + '">' + esc(p.course) + ' →</a>' : '<span class="tag">' + esc(p.course) + '</span>';
     h += '</div><div class="body">';
     if (p.titre) h += '<h3>' + esc(p.titre) + '</h3>';
     if (p.texte) h += '<div class="txt">' + C.rich(p.texte) + '</div>';
@@ -323,7 +376,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     return h + '</div></li>';
   }
   function renderPosts() {
-    var list = data.posts.filter(function (p) { return !filter || p.course === filter; });
+    var list = data.fil.filter(function (p) { return !filter || p.course === filter; });
     var ol = document.getElementById("posts"), more = document.getElementById("more");
     if (!list.length) { ol.innerHTML = '<li class="state">Pas encore de nouvelles ici. En attendant, suivez-moi sur <a href="https://www.instagram.com/tomgoron/" target="_blank" rel="noopener">Instagram</a>.</li>'; more.hidden = true; return; }
     ol.innerHTML = list.slice(0, shown).map(postHtml).join("");
@@ -333,7 +386,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   document.getElementById("filters").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     filter = b.getAttribute("data-f"); shown = PAGE;
-    renderFilters(data.posts); renderPosts();
+    renderFilters(data.fil); renderPosts();
   });
 
   /* ---------- Lettres ---------- */
@@ -379,8 +432,12 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 
   function render(d) {
     data = d;
-    renderRace(d.course);
-    renderFilters(d.posts);
+    var fb = document.getElementById("follow-btn");
+    if (fb && d.live) { fb.classList.add("live"); fb.textContent = "En direct"; fb.href = C.courseUrl(d.live); fb.removeAttribute("aria-current"); }
+    renderRace(d);
+    renderCourses(d);
+    C.banner(d);
+    renderFilters(d.fil);
     renderPosts();
     var first = !document.getElementById("letter").dataset.done;
     renderLetter(first && /^#lettre-/.test(location.hash));

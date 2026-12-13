@@ -95,9 +95,9 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
 
   <div class="wrap">
     <div class="tiles">
-      <a class="tile main" href="/admin/cms/#/collections/posts/new"><span class="ic">✍️</span><b>Nouveau post</b><span>Une nouvelle du bord, avec photo ou vidéo</span></a>
-      <a class="tile" href="/admin/cms/#/collections/lettres/new"><span class="ic">✉️</span><b>Lettre du mois</b><span>Faire le point du mois</span></a>
-      <a class="tile" href="/admin/cms/#/collections/reglages/entries/course"><span class="ic">🧭</span><b>Course en cours</b><span>Tracker, départ, mode « En direct »</span></a>
+      <a class="tile main" href="/admin/cms/#/collections/posts/new"><span class="ic">✍️</span><b>Nouvelle du bord</b><span>Une info courte, avec photo ou vidéo</span></a>
+      <a class="tile" href="/admin/cms/#/collections/lettres/new"><span class="ic">✉️</span><b>Lettre du mois</b><span>Le récap du mois, plus long</span></a>
+      <a class="tile" href="/admin/cms/#/collections/courses"><span class="ic">🧭</span><b>Mes courses</b><span>Créer une fiche, passer « En course », mettre le résultat</span></a>
       <a class="tile" href="/admin/cms/#/collections/posts"><span class="ic">📚</span><b>Tout gérer</b><span>Modifier ou retirer un post, une lettre</span></a>
     </div>
 
@@ -132,6 +132,12 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
       <div class="card">
         <p class="hint" style="margin-top:0">Pour ne pas fausser tes statistiques, tes propres visites peuvent être ignorées. À activer sur chacun de tes appareils (ordi, téléphone).</p>
         <button class="btn light" id="self" type="button"></button>
+        <p class="hint" style="margin-top:28px">Mot de passe de ton espace (au moins 8 caractères) :</p>
+        <div class="row">
+          <input type="password" id="pw" autocomplete="new-password" placeholder="Nouveau mot de passe" style="font:inherit;padding:12px 14px;border:1px solid #B9C6C4;border-radius:6px;min-width:260px;flex:1">
+          <button class="btn" id="pw-save" type="button">Enregistrer le mot de passe</button>
+        </div>
+        <p class="hint" id="pw-msg" style="margin-top:10px"></p>
       </div>
     </section>
   </div>
@@ -159,7 +165,7 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
     id.on("init", show);
     id.on("login", function (u) { id.close(); show(u); });
     id.on("logout", function () { show(null); });
-    id.init({ locale: "fr" });
+    show(id.currentUser()); // le widget s'initialise tout seul : ne pas rappeler init() (sinon le bouton de connexion ne s'ouvre plus)
   } else {
     document.querySelector(".gate p").textContent = "La connexion n'a pas pu se charger. Vérifie ta connexion internet et recharge la page.";
   }
@@ -170,12 +176,14 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
   function loadStatus() {
     var st = document.getElementById("status");
     fetch("https://raw.githubusercontent.com/tgoronsailing/site-tom-goron/main/carnet-data.json?v=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
-      var c = d.course || {}, parts = [];
+      var parts = [], cs = d.courses || [];
+      var live = cs.filter(function (c) { return /cours/i.test(c.statut || ""); })[0];
+      var next = cs.filter(function (c) { return /venir/i.test(c.statut || ""); }).sort(function (a, b) { return String(a.depart).localeCompare(String(b.depart)); })[0];
       var g = d.genere ? new Date(d.genere) : null;
       if (g) parts.push("Carnet mis à jour le <b>" + g.toLocaleDateString("fr-FR") + " à " + g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "</b>");
-      parts.push("<b>" + (d.posts || []).length + "</b> posts · <b>" + (d.lettres || []).length + "</b> lettres");
-      if (c.en_course && c.nom) parts.push('<span class="live">● En direct : ' + esc(c.nom) + "</span>");
-      else if (c.nom) parts.push("Prochaine course : <b>" + esc(c.nom) + "</b>");
+      parts.push("<b>" + (d.posts || []).length + "</b> nouvelles · <b>" + (d.lettres || []).length + "</b> lettres · <b>" + cs.length + "</b> courses");
+      if (live) parts.push('<span class="live">● En direct : ' + esc(live.nom) + "</span>");
+      else if (next) parts.push("Prochaine course : <b>" + esc(next.nom) + "</b>");
       st.innerHTML = parts.map(function (p) { return "<span>" + p + "</span>"; }).join("");
     }).catch(function () { st.textContent = "Le site n'a pas encore de contenu publié."; });
   }
@@ -219,6 +227,16 @@ footer { padding: 48px 0; color: var(--slate); font-size: 14px; }
   document.getElementById("p-copy").onclick = function () { copy(document.getElementById("p-link").textContent, this); };
   document.getElementById("p-hist").onclick = function (e) { var b = e.target.closest("button"); if (b) copy(b.getAttribute("data-u"), b); };
   renderHist();
+
+  // Changer le mot de passe
+  document.getElementById("pw-save").onclick = function () {
+    var v = document.getElementById("pw").value, msg = document.getElementById("pw-msg"), u = id && id.currentUser();
+    if (!u) { msg.textContent = "Reconnecte-toi d'abord."; return; }
+    if (v.length < 8) { msg.textContent = "Au moins 8 caractères, s'il te plaît."; return; }
+    msg.textContent = "Enregistrement…";
+    u.update({ password: v }).then(function () { document.getElementById("pw").value = ""; msg.textContent = "✓ Mot de passe enregistré."; },
+      function () { msg.textContent = "Ça n'a pas marché. Déconnecte-toi, reconnecte-toi, puis réessaie."; });
+  };
 
   // Ne pas compter mes visites
   var selfBtn = document.getElementById("self");

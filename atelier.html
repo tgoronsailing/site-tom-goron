@@ -192,10 +192,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="step">
       <p class="kicker">La formule</p>
       <div class="tiers" role="radiogroup" aria-label="Formule de partenariat">
-        <label class="tier"><input type="radio" name="tier" value="titre" checked><span class="name">Partenaire titre</span><span class="amount">250 k€</span><span class="what">Le bateau porte votre nom : toute la déco, logo à l’avant et à l’arrière de la coque, haut de grand-voile.</span></label>
-        <label class="tier"><input type="radio" name="tier" value="principal"><span class="name">Partenaire principal</span><span class="amount">100 – 150 k€</span><span class="what">Nom partagé, logo à l’avant de la coque et en haut de la grand-voile, étrave à vos couleurs.</span></label>
-        <label class="tier"><input type="radio" name="tier" value="premium"><span class="name">Premium</span><span class="amount">25 – 70 k€</span><span class="what">Milieu de grand-voile, aux côtés d’un partenaire principal. Journées en mer.</span></label>
-        <label class="tier"><input type="radio" name="tier" value="local"><span class="name">Partenaire local</span><span class="amount">1 – 15 k€</span><span class="what">Votre logo sur le bandeau des entreprises de la région, en bas de la grand-voile : la partie qu’on voit sur presque toutes les photos.</span></label>
+        <label class="tier"><input type="radio" name="tier" value="titre" checked><span class="name">Partenaire titre</span><span class="amount">200 k€</span><span class="what">Le bateau porte votre nom : toute la déco, logo à l’avant et à l’arrière de la coque, haut de grand-voile.</span></label>
+        <label class="tier"><input type="radio" name="tier" value="principal"><span class="name">Partenaire principal</span><span class="amount">50 – 100 k€</span><span class="what">Nom partagé, logo à l’avant de la coque et en haut de la grand-voile, étrave à vos couleurs.</span></label>
+        <label class="tier"><input type="radio" name="tier" value="premium"><span class="name">Premium</span><span class="amount">10 – 20 k€</span><span class="what">Milieu de grand-voile, aux côtés d’un partenaire principal. Journées en mer.</span></label>
+        <label class="tier"><input type="radio" name="tier" value="local"><span class="name">Partenaire local</span><span class="amount">1 – 5 k€</span><span class="what">Votre logo sur le bandeau des entreprises de la région, en bas de la grand-voile : la partie qu’on voit sur presque toutes les photos.</span></label>
       </div>
     </div>
 
@@ -254,7 +254,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <p class="kicker" id="cap-kicker">Partenaire titre</p>
         <h2 id="cap-title">« Votre entreprise », en route vers le Vendée Globe 2032</h2>
       </div>
-      <span class="amount" id="cap-amount">250 k€ / an</span>
+      <span class="amount" id="cap-amount">200 k€ / an</span>
       <div class="spots" id="spots"></div>
     </div>
     <p class="disclaimer">Ceci est un aperçu pour se projeter, réalisé automatiquement à partir de votre logo. Les emplacements, les tailles et la déco définitive se dessinent ensemble, avec un designer, dans le respect des règles de la Classe Figaro et des organisateurs de course.</p>
@@ -276,9 +276,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
     <form class="cform" name="atelier" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web" id="atelier-form">
       <input type="hidden" name="form-name" value="atelier">
-      <input type="hidden" name="formule" id="f-formule" value="Partenaire titre (250 k€)">
+      <input type="hidden" name="formule" id="f-formule" value="Partenaire titre (200 k€)">
       <p class="hp"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
-      <p class="chosen" id="chosen">Formule choisie : <b>Partenaire titre · 250 k€</b></p>
+      <p class="chosen" id="chosen">Formule choisie : <b>Partenaire titre · 200 k€</b></p>
       <label for="a-nom">Nom<input id="a-nom" name="nom" type="text" autocomplete="name" required></label>
       <label for="a-ent">Entreprise<input id="a-ent" name="entreprise" type="text" autocomplete="organization"></label>
       <label for="a-mail">E-mail<input id="a-mail" name="email" type="email" autocomplete="email" required></label>
@@ -331,10 +331,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     return { q: sq, kind: zone.kind };
   }
   var TIERS = {
-    titre:     { label: "Partenaire titre", amount: "250 k€ / an", form: "Partenaire titre (250 k€)", zones: [["mainTop",1]], ph: ["titreHull"], spots: ["Nom du bateau", "Déco de coque", "Avant et arrière de coque", "Haut de grand-voile", "Tenues", "Classements"], colors: true, title: function (n) { return "« " + n + " », en route vers le Vendée Globe 2032"; } },
-    principal: { label: "Partenaire principal", amount: "100 – 150 k€ / an", form: "Partenaire principal (100 – 150 k€)", zones: [["titreHull",.9],["mainTop",.9]], colors: true, small: true, spots: ["Nom partagé", "Avant de coque", "Étrave à vos couleurs", "Haut de grand-voile"], title: function (n) { return "« Tom Goron – " + n + " »"; } },
-    premium:   { label: "Premium", amount: "25 – 70 k€ / an", form: "Premium (25 – 70 k€)", zones: [["mainMid",.9]], spots: ["Milieu de grand-voile", "Journées en mer"], title: function (n) { return n + " à l’étrave, sur chaque course"; } },
-    local:     { label: "Partenaire local", amount: "1 – 15 k€ / an", form: "Partenaire local (1 – 15 k€)", zones: [["mainLow",1]], slots: 3, spots: ["Bas de grand-voile", "Supports de communication"], title: function (n) { return n + " embarque avec moi"; } }
+    titre:     { label: "Partenaire titre", amount: "200 k€ / an", form: "Partenaire titre (200 k€)", zones: [["mainTop",1]], ph: ["titreHull"], spots: ["Nom du bateau", "Déco de coque", "Avant et arrière de coque", "Haut de grand-voile", "Tenues", "Classements"], colors: true, title: function (n) { return "« " + n + " », en route vers le Vendée Globe 2032"; } },
+    principal: { label: "Partenaire principal", amount: "50 – 100 k€ / an", form: "Partenaire principal (50 – 100 k€)", zones: [["titreHull",.9],["mainTop",.9]], colors: true, small: true, spots: ["Nom partagé", "Avant de coque", "Étrave à vos couleurs", "Haut de grand-voile"], title: function (n) { return "« Tom Goron – " + n + " »"; } },
+    premium:   { label: "Premium", amount: "10 – 20 k€ / an", form: "Premium (10 – 20 k€)", zones: [["mainMid",.9]], spots: ["Milieu de grand-voile", "Journées en mer"], title: function (n) { return n + " à l’étrave, sur chaque course"; } },
+    local:     { label: "Partenaire local", amount: "1 – 5 k€ / an", form: "Partenaire local (1 – 5 k€)", zones: [["mainLow",1]], slots: 3, spots: ["Bas de grand-voile", "Supports de communication"], title: function (n) { return n + " embarque avec moi"; } }
 
   };
 
